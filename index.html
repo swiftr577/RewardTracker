@@ -74,7 +74,7 @@ main{padding:14px 14px 8px;flex:1}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 7px;font-size:11.5px;font-weight:700;color:var(--ink3);position:relative}
 .tab svg{width:25px;height:25px}
 .tab.on{color:var(--blue)}
-.tab .dot{position:absolute;top:6px;left:calc(50% + 8px);min-width:17px;height:17px;border-radius:9px;background:var(--gold2);color:#fff;font-size:11px;line-height:17px;text-align:center;padding:0 4px}
+.tab .dot{position:absolute;top:6px;left:calc(50% + 8px);min-width:17px;height:17px;border-radius:9px;background:var(--gold);color:#3A2800;font-weight:800;font-size:11px;line-height:17px;text-align:center;padding:0 4px}
 
 /* ---------- common ---------- */
 .card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 1px 0 rgba(22,34,63,.05)}
@@ -230,8 +230,9 @@ main{padding:14px 14px 8px;flex:1}
 .sheet-f .btn.danger{flex:none}
 .f{display:block;margin-bottom:14px}
 .f>span,.f>.lab{display:block;font-size:13.5px;font-weight:700;color:var(--ink2);margin:0 2px 6px}
-.f input[type=text],.f input[type=number],.f input[type=date],.f select{width:100%;height:48px;border-radius:13px;border:1.5px solid var(--line);background:#fff;padding:0 13px;font-size:17px;font-weight:600;-webkit-appearance:none;appearance:none}
+.f input[type=text],.f input[type=number],.f input[type=date],.f select{width:100%;height:48px;border-radius:13px;border:1.5px solid var(--line);background:#fff;color:var(--ink);-webkit-text-fill-color:var(--ink);caret-color:var(--blue);padding:0 13px;font-size:17px;font-weight:600;-webkit-appearance:none;appearance:none}
 .f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2355627F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px;padding-right:36px}
+.f input::placeholder{color:var(--ink3);-webkit-text-fill-color:var(--ink3);opacity:1}
 .f .hint{font-size:13px;color:var(--ink2);margin:6px 2px 0;font-weight:500}
 .frow{display:flex;gap:10px}
 .frow>*{flex:1;min-width:0}
@@ -357,7 +358,7 @@ const STAMPS=[
 ];
 
 'use strict';
-const VERSION='1.0';
+const VERSION='1.1';
 const KEY='starchart.v1';
 const COLORS=['#E8930C','#E5533D','#D9488B','#8456E8','#2F7BEA','#0FA3A3','#1E9E62','#5C6B85'];
 const AVATARS=['🦊','🐼','🦁','🐸','🐨','🦄','🐙','🐯','🐶','🐱','🐰','🦖','🚀','⚽','🌈','🦋'];
@@ -943,7 +944,7 @@ let toastT=0,toastFn=null;
 function toast(msg,act,fn){
   const el=$('#toast');clearTimeout(toastT);toastFn=fn||null;
   el.innerHTML=`<div><span>${esc(msg)}</span>${act?`<button data-act="toastAct">${esc(act)}</button>`:''}</div>`;
-  toastT=setTimeout(()=>{el.innerHTML='';toastFn=null},act?5200:2600);
+  toastT=setTimeout(()=>{el.innerHTML='';toastFn=null},act?5200:Math.max(2600,msg.length*65));
 }
 
 /* ---------- sheets ---------- */
@@ -1090,13 +1091,31 @@ function editCat(id){
     save:d=>{if(!d.name.trim())return'Add a name';d.name=d.name.trim();d.emoji=d.emoji.trim()||'⭐';if(k)Object.assign(k,d);else{d.id=uid();S.categories.push(d)}},
     remove:()=>confirmSheet('Delete '+k.name+'?','Its tasks are kept and move to "No category".','Delete',()=>{S.categories=S.categories.filter(x=>x.id!==k.id);S=normalise(S);save();render()},true)});
 }
+/* Ready-made tasks for children of about 5 to 10: [name, picture, how often, extra, stars] */
+const PRESET_CATS=[
+ {name:'Morning',emoji:'🌅',color:COLORS[0],items:[['Make my bed','🛏️','daily',{},1],['Get dressed by myself','👕','daily',{},1],['Brush my teeth','🪥','daily',{perDay:2},1],['Eat my breakfast','🥣','daily',{},1],['Pack my school bag','🎒','daily',{days:[1,2,3,4,5]},1],['Ready for school on time','⏰','daily',{days:[1,2,3,4,5]},2]]},
+ {name:'Bedtime',emoji:'🌙',color:COLORS[3],items:[['Bath or shower','🛁','daily',{},1],['Pyjamas on, clothes in the wash','🧦','daily',{},1],['Toys away before bed','🧸','daily',{},1],['In bed on time','😴','daily',{},2]]},
+ {name:'Helping at home',emoji:'🧹',color:COLORS[5],items:[['Set the table','🍽️','daily',{},1],['Feed the pet','🐶','daily',{},1],['Shoes and bag put away','👟','daily',{},1],['Unpack my lunchbox','🍱','daily',{days:[1,2,3,4,5]},1],['Tidy my room','🧸','weekly',{perWeek:1},3],['Help with the washing','🧺','weekly',{perWeek:2},2],['Help make dinner','🥕','weekly',{perWeek:2},2],['Put the rubbish out','🗑️','weekly',{perWeek:1},2],['Water the plants','🪴','interval',{every:3},1]]},
+ {name:'Learning',emoji:'📚',color:COLORS[4],items:[['Reading','📖','daily',{},1],['Homework','✏️','daily',{days:[1,2,3,4]},2],['Spelling words','🔤','daily',{days:[1,2,3,4,5]},1],['Times tables','🧮','weekly',{perWeek:3},1],['Music practice','🎹','weekly',{perWeek:3},2]]},
+ {name:'Healthy habits',emoji:'🍎',color:COLORS[6],items:[['Eat my vegetables','🥦','daily',{},1],['Drink my water','💧','daily',{},1],['Play outside','🚲','daily',{},1],['Screens off when asked','📱','daily',{},1],['Sport or swimming practice','🏊','weekly',{perWeek:2},2]]},
+ {name:'Being kind',emoji:'💛',color:COLORS[2],items:[['Did something kind','💛','anytime',{maxPerDay:3},1],['Shared or took turns','🤝','anytime',{maxPerDay:3},1],['Used good manners','🙌','daily',{},1]]}
+];
+function applyPreset(d){
+  const[ci,ii]=String(d.preset).split('.').map(Number),pc=PRESET_CATS[ci],it=pc&&pc.items[ii];if(!it)return;
+  Object.assign(d,{name:it[0],emoji:it[1],freq:it[2],days:[0,1,2,3,4,5,6],perDay:1,perWeek:1,every:2,maxPerDay:3,stars:it[4]},clone(it[3]));
+  const k=S.categories.find(x=>x.name.toLowerCase()===pc.name.toLowerCase());
+  if(k){d.cat=k.id;d.newCat=null}else{d.cat='__new';d.newCat={name:pc.name,emoji:pc.emoji,color:pc.color}}
+}
 function editTask(id){
   const t=taskById(id),def=ui.setupKid||S.active;
   const d=t?clone(t):{name:'',emoji:'⭐',cat:S.categories[0]?S.categories[0].id:'',freq:'daily',days:[0,1,2,3,4,5,6],perDay:1,perWeek:1,every:2,maxPerDay:3,stars:1,kids:def?[def]:[],paused:false,created:today(),stamp:''};
+  if(!t)d.preset='';
   openForm({title:t?'Edit task':'Add a task',d,del:!!t,
+    change:(k,d)=>{if(k==='preset'&&d.preset!=='')applyPreset(d)},
     body:d=>{
-      let h=F.text('name','What is the task?',d.name,'Make my bed',40)+F.emoji('emoji','Picture',d.emoji,TASK_EMOJI);
-      h+=F.sel('cat','Category',d.cat,[...S.categories.map(k=>[k.id,k.emoji+' '+k.name]),['','No category']]);
+      let h=t?'':`<label class="f"><span>Pick a ready-made task, or write your own below</span><select data-k="preset"><option value="">My own task</option>${PRESET_CATS.map((pc,ci)=>`<optgroup label="${esc(pc.name)}">${pc.items.map((it,ii)=>`<option value="${ci}.${ii}" ${d.preset===ci+'.'+ii?'selected':''}>${it[1]} ${esc(it[0])}</option>`).join('')}</optgroup>`).join('')}</select><p class="hint">Everything it fills in can be changed before saving.</p></label>`;
+      h+=F.text('name','What is the task?',d.name,'Make my bed',40)+F.emoji('emoji','Picture',d.emoji,TASK_EMOJI);
+      h+=F.sel('cat','Category',d.cat,[...S.categories.map(k=>[k.id,k.emoji+' '+k.name]),...(d.newCat?[['__new',d.newCat.emoji+' '+d.newCat.name+' (new category)']]:[]),['','No category']]);
       h+=F.seg('freq','How often?',d.freq,[['daily','On set days'],['weekly','Times a week'],['interval','Every few days'],['anytime','Any time']]);
       if(d.freq==='daily'){
         const order=S.settings.weekStart===1?[1,2,3,4,5,6,0]:[0,1,2,3,4,5,6];
@@ -1110,13 +1129,15 @@ function editTask(id){
       h+=F.stamps('stamp','Stamp',d.stamp,d.kids.length===1?(childById(d.kids[0])||{}).avatar:'👧');
       h+=`<label class="f"><span>Counts from</span><input type="date" data-k="created" value="${d.created}" max="${today()}"><p class="hint">Days before this date are left blank on the chart.</p></label>`;
       h+=`<div class="card" style="padding:4px 14px">${F.tog('paused','Paused',d.paused,'Hidden from Today and the chart. Stars already earned are kept.')}</div>`;
-      return h;
+      return h+(t?copyBtn('tasks',t.id):'');
     },
     save:d=>{
       if(!d.name.trim())return'Add a name for the task';
       if(d.freq==='daily'&&!d.days.length)return'Choose at least one day';
       if(!/^\d{4}-\d\d-\d\d$/.test(d.created)||d.created>today())d.created=today();
       d.name=d.name.trim();d.emoji=d.emoji.trim()||'⭐';
+      if(d.cat==='__new'&&d.newCat){const k=Object.assign({id:uid()},d.newCat);S.categories.push(k);d.cat=k.id}
+      delete d.newCat;delete d.preset;
       if(t)Object.assign(t,d);else{d.id=uid();S.tasks.push(d)}
     },
     remove:()=>confirmSheet('Delete '+t.name+'?','Stars already earned from it are kept. To hide it for a while instead, turn on Paused.','Delete',()=>{S.tasks=S.tasks.filter(x=>x.id!==t.id);S=normalise(S);resyncBonuses();save();render()},true)});
@@ -1138,7 +1159,7 @@ function editReward(id){
         h+=F.sel('scope','What has to be done?',validScope(S,d.scope,true)?d.scope:'perfect',[['perfect','Every daily task (a perfect day)'],...S.tasks.filter(t=>t.freq==='daily'||t.freq==='weekly').map(t=>['task:'+t.id,t.emoji+' '+t.name+(t.freq==='weekly'?' (weeks)':'')])],'Days a task is not set for are skipped, so they never break the run.');
         h+=F.num('every','How many in a row?',d.every)+`<div class="card" style="padding:4px 14px">${F.tog('repeat','Earn it again and again',d.repeat,'Off means it can be earned once.')}</div>`;
       }else h+=F.num('cost','Price in stars',d.cost,'Buying it takes the stars away from the total to spend.');
-      return h+F.kids(d);
+      return h+F.kids(d)+(r?copyBtn('rewards',r.id):'');
     },
     save:d=>{
       if(!d.name.trim())return'Add a name for the reward';
@@ -1150,6 +1171,28 @@ function editReward(id){
       if(r)Object.assign(r,o);else{o.id=uid();S.rewards.push(o)}
     },
     remove:()=>confirmSheet('Delete '+r.name+'?','Rewards already collected stay on the shelf.','Delete',()=>{S.rewards=S.rewards.filter(x=>x.id!==r.id);for(const c of S.children){if(S.goal[c.id]===r.id)delete S.goal[c.id]}save();render()},true)});
+}
+/* copy a reward or task onto another child's chart as a separate item */
+const copyBtn=(kind,id)=>S.children.length<2?'':`<div class="f" style="margin-top:14px"><button class="btn ghost wide" data-act="copyTo" data-k="${kind}" data-id="${id}">Copy to another child</button><p class="hint">Makes a separate copy on that child's chart, which can then be changed on its own. Copies the saved version.</p></div>`;
+function copySheet(kind,id){
+  const x=S[kind].find(e=>e.id===id);if(!x)return;
+  sheet({title:'Copy to which child?',body:`<p class="msg">${esc(x.emoji)} ${esc(x.name)}</p><div class="card">${S.children.map(c=>{
+    const has=S[kind].some(y=>forChild(y,c.id)&&y.name.toLowerCase()===x.name.toLowerCase());
+    return`<button class="lrow" data-act="copyDo" data-k="${kind}" data-id="${id}" data-child="${c.id}"><span class="av" style="--c:${c.color};width:38px;height:38px">${esc(c.avatar)}</span><span class="tx"><b>${esc(c.name)}</b><span class="sub">${has?'Already has one with this name':'Add a copy'}</span></span>${I.right.replace('<svg','<svg class="chev"')}</button>`}).join('')}</div>`});
+}
+function copyItem(kind,id,child){
+  const x=S[kind].find(e=>e.id===id),c=childById(child);if(!x||!c)return;
+  const n=clone(x);n.id=uid();n.kids=[child];let note='';
+  if(kind==='rewards'&&(n.type==='count'||n.type==='streak')&&String(n.scope).startsWith('task:')){
+    const t=taskById(n.scope.slice(5));
+    if(!t||!forChild(t,child)){
+      const m=t&&S.tasks.find(y=>forChild(y,child)&&y.name.toLowerCase()===t.name.toLowerCase()&&(n.type!=='streak'||y.freq==='daily'||y.freq==='weekly'));
+      if(m)n.scope='task:'+m.id;
+      else{n.scope=n.type==='streak'?'perfect':'all';note=' It now counts '+scopeLabel(n)+', because '+c.name+' does not have that task.'}
+    }
+  }
+  if(kind==='tasks')n.created=today();
+  S[kind].push(n);syncSeenAll();save();closeSheet();render();toast('Copied to '+c.name+'.'+note);
 }
 function bonusForm(){
   const c=kid();
@@ -1679,6 +1722,8 @@ document.addEventListener('click',e=>{
     case'editReward':closeSheet();parent(()=>editReward(id),!!S.settings.pin);break;
     case'catUp':case'catDown':{const i=S.categories.findIndex(k=>k.id===id),j=i+(a==='catUp'?-1:1);if(i>=0&&j>=0&&j<S.categories.length){[S.categories[i],S.categories[j]]=[S.categories[j],S.categories[i]];save();render()}break}
     case'opt':option(id);break;
+    case'copyTo':copySheet(el.dataset.k,id);break;
+    case'copyDo':copyItem(el.dataset.k,id,el.dataset.child);break;
     case'exportMenu':exportMenu();break;
     case'export':doExport(id);break;
     case'importPick':$('#file').value='';$('#file').click();break;
@@ -1709,7 +1754,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='file'){const f=e.target.files&&e.target.files[0];if(f)importFile(f);return}
-  if(form&&e.target.tagName==='SELECT'&&e.target.dataset.k){form.d[e.target.dataset.k]=e.target.value;drawForm()}
+  if(form&&e.target.tagName==='SELECT'&&e.target.dataset.k){const k=e.target.dataset.k;form.d[k]=e.target.value;if(form.change)form.change(k,form.d);drawForm()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(place)placerDone(true);else closeSheet()}});
 document.addEventListener('visibilitychange',()=>{
