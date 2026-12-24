@@ -43,9 +43,9 @@ svg{display:block}
 .top-row{display:flex;align-items:center;gap:8px;min-height:44px}
 .kids{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px 0}
 .kids::-webkit-scrollbar{display:none}
-.kid{display:flex;align-items:center;gap:8px;height:40px;border-radius:20px;padding:0 4px;flex:none;opacity:.62}
-.kid .av{width:32px;height:32px}
-.kid.on{background:rgba(255,255,255,.14);padding:0 14px 0 4px;opacity:1}
+.kid{display:flex;align-items:center;gap:8px;height:48px;border-radius:24px;padding:0 4px;flex:none;opacity:.72}
+.kid .av{width:40px;height:40px}
+.kid.on{background:rgba(255,255,255,.14);padding:0 16px 0 4px;opacity:1}
 .kid b{font-size:17px;font-weight:700;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .av{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--c,#3D5BD9);font-size:19px;line-height:1;flex:none;
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
@@ -54,14 +54,16 @@ svg{display:block}
 .photo-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ver{font-size:11px;color:rgba(255,255,255,.45);font-weight:600;flex:none}
 .top h1{font-size:22px;font-weight:800;flex:1}
-.iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);flex:none}
+.iconbtn.on{background:var(--gold);color:#3A2800}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);flex:none}
 .iconbtn svg{width:20px;height:20px}
-.bal{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.bal{display:flex;align-items:baseline;gap:8px;margin-top:10px;color:#fff;min-height:44px}
 .bal .st{width:30px;height:30px;align-self:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 .bal b{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1;font-variant-numeric:tabular-nums}
 .bal span{font-size:15px;color:rgba(255,255,255,.72);font-weight:600}
 .goal{display:block;width:100%;margin-top:12px;background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}
-.goal-t{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;margin-bottom:7px}
+.goal-t{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;margin-bottom:7px;color:#fff}
+.goal-s{font-size:13px;font-weight:600;color:rgba(255,255,255,.78);margin-top:6px}
 .goal-t span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .goal-t span:last-child{color:var(--gold);flex:none}
 .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
@@ -93,7 +95,8 @@ main{padding:14px 14px 8px;flex:1}
 .btn.ghost{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn.gold{background:linear-gradient(180deg,#FFD257,var(--gold));color:#4A3200}
 .btn.danger{background:#FCE9EC;color:var(--danger)}
-.btn.sm{min-height:36px;padding:0 13px;font-size:14px;border-radius:11px}
+.btn.sm{min-height:44px;min-width:44px;padding:0 14px;font-size:14.5px;border-radius:12px}
+.btn.clear{background:transparent;color:#fff}
 .btn.wide{width:100%}
 .btn[disabled]{opacity:.45}
 .btn:active,.task:active,.lrow:active{transform:scale(.985)}
@@ -104,9 +107,13 @@ main{padding:14px 14px 8px;flex:1}
 
 /* ---------- today ---------- */
 .datebar{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
-.datebar button{width:42px;height:42px;border-radius:50%;background:var(--card);display:grid;place-items:center}
-.datebar button svg{width:18px;height:18px}
-.datebar button[disabled]{opacity:.3}
+.datebar .arrow{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.datebar .arrow svg{width:18px;height:18px}
+.datebar .arrow[disabled]{opacity:.3}
+.datebar.solo{justify-content:center}
+.datebar.past{background:#FFEFC9;border-radius:22px;padding:4px}
+.daylabel{min-height:44px;padding:0 18px;border-radius:22px;text-align:center;font-weight:800;font-size:17px}
+.daylabel small{display:block;font-size:13px;font-weight:600;color:var(--ink2)}
 .datebar div{text-align:center;font-weight:800;font-size:17px}
 .datebar small{display:block;font-size:13px;font-weight:600;color:var(--ink2)}
 .sum{display:flex;align-items:center;gap:12px}
@@ -142,7 +149,7 @@ main{padding:14px 14px 8px;flex:1}
 .grid .nm{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;line-height:1.15;padding-right:4px}
 .grid .nm span:first-child{font-size:17px;flex:none}
 .grid .nm span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cell{width:100%;height:36px;display:grid;place-items:center;position:relative}
+.cell{width:100%;height:40px;display:grid;place-items:center;position:relative}
 .cell svg{width:26px;height:26px}
 .cell .ring{width:20px;height:20px;border-radius:50%;border:2px dashed #C2CBDB}
 .cell .dotc{width:6px;height:6px;border-radius:50%;background:#D5DCE8}
@@ -163,7 +170,10 @@ main{padding:14px 14px 8px;flex:1}
 .bars-tip{font-size:13.5px;font-weight:600;color:var(--ink2);margin-top:8px;min-height:19px}
 .lrow{display:flex;align-items:center;gap:11px;width:100%;padding:9px 0;border-top:1px solid var(--soft)}
 .lrow:first-child{border-top:0}
+.lrow{min-height:50px}
 .lrow .tile{width:38px;height:38px;border-radius:12px;font-size:20px}
+.lrow button.tile{width:44px;height:44px}
+.lrow button.tx{min-height:44px;display:flex;flex-direction:column;justify-content:center}
 .lrow .tx b{font-size:15.5px}
 .lrow .tx .sub{margin-top:1px}
 .lrow .amt{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;flex:none}
@@ -219,13 +229,14 @@ main{padding:14px 14px 8px;flex:1}
 .shelf em{position:absolute;left:5px;top:4px;font-style:normal;font-size:11px;font-weight:800;color:var(--ink2)}
 
 /* ---------- sheets & forms ---------- */
-.back{position:fixed;inset:0;z-index:40;background:rgba(16,26,64,.5);display:flex;align-items:flex-end;justify-content:center;animation:fade .18s}
+.back.over{z-index:50}
+.back{padding-bottom:var(--kb,0px);position:fixed;inset:0;z-index:40;background:rgba(16,26,64,.5);display:flex;align-items:flex-end;justify-content:center;animation:fade .18s}
 @keyframes fade{from{opacity:0}}
 .sheet{background:var(--paper);width:100%;max-width:560px;max-height:92%;border-radius:24px 24px 0 0;display:flex;flex-direction:column;animation:up .26s cubic-bezier(.2,.9,.3,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sheet-h{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
 .sheet-h h2{flex:1;font-size:20px;font-weight:800}
-.sheet-h .x{width:36px;height:36px;border-radius:50%;background:#DDE3EE;display:grid;place-items:center}
+.sheet-h .x{width:44px;height:44px;border-radius:50%;background:#DDE3EE;display:grid;place-items:center}
 .sheet-h .x svg{width:14px;height:14px}
 .sheet-b{padding:4px 16px 12px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .sheet-f{display:flex;gap:10px;padding:10px 16px calc(14px + var(--sab));border-top:1px solid var(--line);background:var(--paper)}
@@ -243,14 +254,14 @@ main{padding:14px 14px 8px;flex:1}
 .seg button{flex:1;min-height:40px;border-radius:10px;font-size:14px;font-weight:700;text-align:center;color:var(--ink2);padding:2px 4px;line-height:1.15}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(22,34,63,.15)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:40px;padding:0 13px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:6px}
+.chip{min-height:44px;padding:0 13px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:6px}
 .chip.on{background:var(--blue);color:#fff;box-shadow:none}
-.chip.day{width:42px;padding:0;justify-content:center}
+.chip.day{width:44px;padding:0;justify-content:center}
 .emo{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:8px}
-.emo button{height:38px;border-radius:10px;font-size:21px;text-align:center;background:#fff}
+.emo button{height:44px;border-radius:10px;font-size:21px;text-align:center;background:#fff}
 .emo button.on{box-shadow:inset 0 0 0 2.5px var(--blue)}
-.sw{display:flex;gap:8px;flex-wrap:wrap}
-.sw button{width:36px;height:36px;border-radius:50%;background:var(--c)}
+.sw{display:flex;gap:5px;flex-wrap:wrap}
+.sw button{width:40px;height:40px;border-radius:50%;background:var(--c)}
 .sw button.on{box-shadow:0 0 0 3px var(--paper),0 0 0 5.5px var(--c)}
 .stepper{display:flex;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:13px;height:48px}
 .stepper button{width:48px;height:100%;font-size:24px;font-weight:700;text-align:center;color:var(--blue)}
@@ -278,7 +289,10 @@ main{padding:14px 14px 8px;flex:1}
 #toast{position:fixed;left:12px;right:12px;bottom:calc(84px + var(--sab));z-index:60;display:flex;justify-content:center;pointer-events:none}
 #toast div{background:var(--ink);color:#fff;border-radius:14px;padding:11px 14px;font-size:14.5px;font-weight:600;display:flex;gap:14px;align-items:center;max-width:520px;
   box-shadow:0 8px 24px rgba(16,26,64,.3);pointer-events:auto;animation:up .22s}
-#toast button{color:var(--gold);font-weight:800;flex:none;padding:4px 2px}
+#toast div button{color:var(--gold);font-weight:800;flex:none;padding:4px 2px;min-height:36px}
+#toast.mini{justify-content:flex-end}
+#toast.mini button{pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:46px;padding:0 18px;border-radius:23px;background:var(--ink);color:#fff;font-weight:700;font-size:15.5px;box-shadow:0 8px 24px rgba(16,26,64,.3);animation:up .22s}
+#toast.mini svg{width:18px;height:18px}
 
 /* ---------- celebration ---------- */
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
@@ -294,7 +308,8 @@ main{padding:14px 14px 8px;flex:1}
 .cele .kick{font-size:17px;font-weight:700;color:var(--gold);animation:rise .5s .35s both}
 .cele h2{font-size:32px;font-weight:800;line-height:1.1;margin:6px 0 10px;animation:rise .5s .45s both}
 .cele p{font-size:16px;color:rgba(255,255,255,.8);font-weight:600;animation:rise .5s .55s both}
-.cele .btn{margin-top:24px;min-width:180px;min-height:54px;font-size:19px;animation:rise .5s .7s both}
+.cele-btns{display:flex;flex-direction:column;gap:4px;align-items:center;margin-top:24px;animation:rise .5s .7s both}
+.cele .btn.gold{min-width:190px;min-height:54px;font-size:19px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 
 /* ---------- welcome ---------- */
@@ -334,6 +349,69 @@ main{padding:14px 14px 8px;flex:1}
 .placer.go{transition:opacity .17s;opacity:0}
 .placer.go .dial{transition:transform .17s cubic-bezier(.5,0,1,.6);transform:scale(.3)}
 
+/* ---------- v1.3: folds, grown-up lock, shorter forms ---------- */
+.fold{margin-top:12px}
+.fold-h{display:flex;align-items:center;gap:8px;margin:0 2px 6px}
+.fold-t{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:800}
+.fold-t small{font-weight:600;color:var(--ink2);font-size:13.5px;background:#DDE3EE;border-radius:9px;padding:1px 8px}
+.chv{width:16px;height:16px;flex:none;transform:rotate(-90deg);transition:transform .2s;color:var(--ink2)}
+.fold.open>.fold-h .chv,.more.open .chv{transform:none}
+.more{margin-top:4px;border-top:1.5px solid var(--line)}
+.more-h{display:flex;gap:10px;align-items:center;width:100%;min-height:56px}
+.more-h b{display:block;font-size:16px}
+.more-h small{display:block;font-size:13px;color:var(--ink2);font-weight:500;margin-top:1px}
+.more-b{padding-top:6px}
+.onerow{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:6px 14px 6px 10px;min-height:54px}
+.onerow svg{width:38px;height:38px;flex:none}
+.onerow .own{font-size:28px;width:38px;text-align:center}
+.onerow b{flex:1;font-size:16px}
+.lnk{color:var(--blue);font-weight:700;font-size:14.5px;flex:none}
+.emo .morep{font-size:13px;font-weight:800;color:var(--ink2);letter-spacing:1px}
+.picks{display:flex;flex-direction:column;gap:6px}
+.pickrow{display:flex;gap:12px;align-items:center;background:#fff;border-radius:13px;padding:9px 12px;min-height:56px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.pickrow i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink3);flex:none}
+.pickrow.on{box-shadow:inset 0 0 0 2.5px var(--blue)}
+.pickrow.on i{box-shadow:inset 0 0 0 6px var(--blue)}
+.pickrow b{display:block;font-size:15.5px;white-space:normal}
+.pickrow small{display:block;font-size:13px;color:var(--ink2);font-weight:500;margin-top:1px}
+.pickit .box{width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px var(--ink3);display:grid;place-items:center;flex:none;color:#fff}
+.pickit.on .box{background:var(--blue);box-shadow:none}
+.pickit .box svg{width:16px;height:16px}
+.pickit[disabled]{opacity:.45}
+.linkbtn{display:block;margin:10px auto 0;color:var(--blue);font-weight:700;font-size:15px;min-height:44px;padding:0 10px;text-align:center}
+.setup-kids{position:sticky;top:0;z-index:5;background:var(--paper);padding:8px 0;margin:-8px 0 2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.setup-kids .chips{flex:1}
+.setup-kids .linkbtn{margin:0}
+.holdbtn{display:grid;place-items:center;width:136px;height:136px;margin:10px auto 0;border-radius:50%;position:relative;background:#fff;touch-action:none}
+.holdbtn>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.holdbtn circle{fill:none;stroke:#DDE3EE;stroke-width:8}
+.holdbtn .ring{stroke:var(--blue);stroke-dasharray:283;stroke-dashoffset:283;stroke-linecap:round}
+.holdbtn.holding .ring{transition:stroke-dashoffset 1s linear;stroke-dashoffset:0}
+.holdbtn span svg{width:46px;height:46px}
+.holdbtn.holding{transform:scale(.97)}
+.f input.bad{border-color:var(--danger);box-shadow:0 0 0 3px #FCE9EC}
+.slot.wig,.cell.wig{animation:wig .45s}
+@keyframes wig{20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(4deg)}}
+.tip{display:flex;align-items:center;gap:10px;background:var(--goldsoft);font-size:14.5px;font-weight:600}
+.tip span{flex:1}
+.sum .pill{flex:none}
+.card.editing{box-shadow:0 0 0 2.5px var(--blue)}
+.editbar{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13.5px;color:var(--ink2);font-weight:600}
+.editbar span{flex:1}
+.rightrow{display:flex;justify-content:flex-end;margin:-4px 0 12px}
+.placer .dial{position:relative}
+.twist{position:absolute;inset:-10%;width:120%;height:120%;fill:none;stroke:rgba(255,255,255,.6);stroke-width:2.2;stroke-linecap:round}
+.twist .hd{fill:rgba(255,255,255,.8);stroke:none}
+.placer .cancel{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff;transition:transform .15s,background .15s}
+.placer .cancel svg{width:24px;height:24px}
+.placer .cancel.hot{background:var(--danger);transform:scale(1.2)}
+.helpp{padding:10px 0;border-top:1px solid var(--soft)}
+.helpp:first-child{border-top:0;padding-top:2px}
+.helpp:last-child{padding-bottom:2px}
+.helpp b{font-size:15.5px}
+.helpp p{font-size:14.5px;color:var(--ink2);margin-top:3px;font-weight:500}
+.welcome .linkbtn{color:#fff}
+
 </style>
 </head>
 <body>
@@ -363,7 +441,7 @@ const STAMPS=[
 ];
 
 'use strict';
-const VERSION='1.2';
+const VERSION='1.3';
 const KEY='starchart.v1';
 const COLORS=['#E8930C','#E5533D','#D9488B','#8456E8','#2F7BEA','#0FA3A3','#1E9E62','#5C6B85'];
 const AVATARS=['🦊','🐼','🦁','🐸','🐨','🦄','🐙','🐯','🐶','🐱','🐰','🦖','🚀','⚽','🌈','🦋'];
@@ -391,7 +469,7 @@ const niceDate=s=>{const d=parse(s);return DAYN[d.getDay()]+' '+d.getDate()+' '+
 const clone=o=>JSON.parse(JSON.stringify(o));
 
 function blank(){
-  return{v:1,settings:{pin:'',pinTick:false,sound:true,confetti:true,weekStart:1,perfectBonus:2},
+  return{v:1,settings:{pin:'',pinTick:false,sound:true,confetti:true,weekStart:1,perfectBonus:2,turn:true,tipToday:false},
     children:[],active:null,categories:[],tasks:[],rewards:[],log:[],adj:[],red:[],goal:{},seen:{}};
 }
 function normalise(o){
@@ -442,10 +520,10 @@ function load(){
 }
 
 let S=load();
-let IDX=new Map(),MEMO=new Map();
+let IDX=new Map(),MEMO=new Map(),BON=new Set();
 function reindex(){
-  IDX=new Map();MEMO=new Map();
-  for(const l of S.log){if(l.t===PERFECT)continue;const k=l.c+'|'+l.t+'|'+l.d;IDX.set(k,(IDX.get(k)||0)+1)}
+  IDX=new Map();MEMO=new Map();BON=new Set();
+  for(const l of S.log){if(l.t===PERFECT){BON.add(l.c+'|'+l.d);continue}const k=l.c+'|'+l.t+'|'+l.d;IDX.set(k,(IDX.get(k)||0)+1)}
 }
 function save(){
   reindex();
@@ -516,7 +594,7 @@ function streak(c,scope){return memo('st|'+c+'|'+scope,()=>{
   if(scope==='perfect'){
     const ts=S.tasks.filter(t=>t.freq==='daily'&&!t.paused&&forChild(t,c));if(!ts.length)return zero;
     let d=ts.reduce((m,t)=>t.created<m?t.created:m,td);if(diffDays(d,td)>800)d=addDays(td,-800);
-    for(;d<=td;d=addDays(d,1)){if(!dailyOn(c,d).length)continue;step(isPerfect(c,d),d===td)}
+    for(;d<=td;d=addDays(d,1)){const had=BON.has(c+'|'+d);if(!had&&!dailyOn(c,d).length)continue;step(had||isPerfect(c,d),d===td)}
   }else{
     const t=taskById(String(scope).slice(5));if(!t||!forChild(t,c)||t.paused)return zero;
     if(t.freq==='daily'){
@@ -589,10 +667,18 @@ function goalFor(c){
   const pick=list.find(x=>x.r.id===S.goal[c]);
   if(pick)return pick;
   const open=list.filter(x=>x.r.type==='shop'?!x.st.can:!x.st.ready);
-  open.sort((a,b)=>(a.st.left/a.st.need)-(b.st.left/b.st.need)||a.st.left-b.st.left);
+  /* a steady default: the next star level first, then something to buy, then a challenge */
+  const rank={stars:0,shop:1,count:2,streak:2};
+  open.sort((a,b)=>rank[a.r.type]-rank[b.r.type]||a.st.left-b.st.left);
   return open[0]||list[0]||null;
 }
 
+/* the next unused step for a new star level */
+function nextLevel(c){
+  const used=new Set(S.rewards.filter(r=>r.type==='stars'&&!r.repeat&&(!c||forChild(r,c))).map(r=>r.every));
+  for(const n of[10,25,50,100,150,200,300,500])if(!used.has(n))return n;
+  return Math.max(...used)+100;
+}
 /* ---- changing things ---- */
 function addTick(t,c,d,rot){
   S.log.push({id:uid(),c,t:t.id,d,ts:Date.now(),s:t.stars,n:t.name,e:t.emoji,k:t.cat||'',st:stampFor(t,c),r:Math.round(rot||0)});
@@ -635,26 +721,41 @@ const I={
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg>',
   left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  down:'<svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',
+  undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 3.500 9.500 8 14"/><path d="M4 9.500h10a6 6 0 0 1 0 12h-3"/></svg>',
   lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  unlock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 7.500-2"/></svg>',
   today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500l2.500 5.300 5.800.700-4.300 4 1.100 5.700L12 16.400 6.900 19.200 8 13.500l-4.300-4 5.800-.700Z"/></svg>',
   chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4.500" width="17" height="15.500" rx="3"/><path d="M3.500 9.500h17M9 9.500V20M15 9.500V20M3.500 14.700h17"/></svg>',
   gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="8" width="17" height="4.500" rx="1.200"/><path d="M5.500 12.500V20h13v-7.500M12 8v12M12 8c-1.500-3.500-6-4-6-1.500S9.500 8 12 8Zm0 0c1.500-3.500 6-4 6-1.500S14.500 8 12 8Z"/></svg>',
   setup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>'
 };
+const chev=I.right.replace('<svg','<svg class="chev"');
 function buildSprite(){
   const d=document.createElement('div');
   d.innerHTML=`<svg class="sprite" aria-hidden="true"><symbol id="i-star" viewBox="0 0 24 24"><path d="${STAR_D}" fill="#FFC42E" stroke="#FFC42E" stroke-width="2.600" stroke-linejoin="round"/></symbol>${STAMPS.map(s=>`<symbol id="s-${s.id}" viewBox="0 0 48 48">${s.svg}</symbol>`).join('')}</svg>`;
   document.body.prepend(d.firstChild);
 }
 
-const ui={tab:'today',date:today(),week:null,unlocked:0,pop:'',histN:30,bar:-1,setupKid:'',swallow:0};
+/* ui.open lists the folded sections that are open; everything else starts closed */
+const ui={tab:'today',date:today(),week:null,unlocked:0,pop:'',histN:30,bar:-1,setupKid:'',setupPage:'',swallow:0,dayNav:false,chartEdit:false,open:{tasks:true},lastCat:''};
 const tilt=()=>Math.round((Math.random()*2-1)*14);
-const needParent=d=>!!S.settings.pin&&(S.settings.pinTick||d!==today());
+/* grown-up controls stay open for five minutes after the hold or the PIN */
+const isGrown=()=>Date.now()<ui.unlocked;
+const unlock=()=>{ui.unlocked=Date.now()+5*60e3};
+/* stamping today is for children; any other day, or every stamp if the parent chose so, needs a grown-up */
+const needParent=d=>d!==today()||(!!S.settings.pin&&S.settings.pinTick);
 const tint=c=>`background:${c}26`;
+const ghostStyle='opacity:.2;filter:grayscale(1)';
 /* a child's picture: their photo if they have one, otherwise their emoji */
 const av=(c,extra)=>c.photo?`<span class="av ph" style="--c:${c.color};background-image:url(${c.photo});${extra||''}"></span>`:`<span class="av" style="--c:${c.color};${extra||''}">${esc(c.avatar)}</span>`;
 const avMini=c=>c.photo?`<span class="avm" style="background-image:url(${c.photo})"></span>`:esc(c.avatar);
+/* a section that folds: a heading row that opens and closes its body */
+function fold(k,title,sum,body,extra){
+  const o=!!ui.open[k];
+  return`<div class="fold ${o?'open':''}"><div class="fold-h"><button class="fold-t" data-act="fold" data-id="${k}" aria-expanded="${o}">${I.down}<b>${title}</b>${sum!==''&&sum!=null?`<small>${sum}</small>`:''}</button>${extra||''}</div>${o?body:''}</div>`;
+}
 
 /* ---------- shell ---------- */
 function render(){
@@ -662,6 +763,7 @@ function render(){
   if(!S.children.length){app.innerHTML=welcomeHTML();$('.tabs').hidden=true;return}
   $('.tabs').hidden=false;
   if(ui.date>today())ui.date=today();
+  if(!isGrown())ui.chartEdit=false;
   const c=kid();
   const body={today:renderToday,chart:renderChart,rewards:renderRewards,setup:renderSetup}[ui.tab]();
   app.innerHTML=headerHTML()+`<main>${body}</main>`;
@@ -670,21 +772,30 @@ function render(){
     .map(([k,l,ic])=>`<button class="tab ${ui.tab===k?'on':''}" data-act="tab" data-id="${k}">${ic}${l}${k==='rewards'&&n?`<span class="dot">${n}</span>`:''}</button>`).join('');
   ui.pop='';
 }
+const SETUP_TITLES={children:'Children',categories:'Categories',options:'Options',pin:'Parent PIN',backup:'Backup and files',help:'Help and about'};
+function goalText(r,st){
+  if(r.type==='shop')return st.can?'Enough stars to get it':`${st.have} of ${st.need} stars saved`;
+  if(st.ready)return'Reached';
+  if(r.type==='stars')return`${st.have} of ${st.need} stars collected`;
+  if(r.type==='count')return`${st.have} of ${st.need} times`;
+  return`${st.have} of ${st.need} ${streakUnit(r)}s in a row`;
+}
 function headerHTML(){
+  const grown=isGrown();
+  const lock=`<button class="iconbtn ${grown?'on':''}" data-act="lockTog" aria-label="${grown?'Lock the grown-up controls':'Open the grown-up controls'}">${grown?I.unlock:I.lock}</button>`;
   if(ui.tab==='setup'){
-    const locked=S.settings.pin&&Date.now()<ui.unlocked;
-    return`<header class="top"><div class="top-row"><h1>Setup</h1>${locked?`<button class="iconbtn" data-act="lock" aria-label="Lock setup">${I.lock}</button>`:''}<span class="ver">v${VERSION}</span></div></header>`;
+    const page=grown?ui.setupPage:'';
+    return`<header class="top"><div class="top-row">${page?`<button class="iconbtn" data-act="setupPage" data-id="" aria-label="Back to Setup">${I.left}</button>`:''}<h1>${page?SETUP_TITLES[page]:'Setup'}</h1>${lock}</div></header>`;
   }
   const c=kid(),T=totals(c.id);
   const kids=S.children.map(k=>`<button class="kid ${k.id===c.id?'on':''}" data-act="kid" data-id="${k.id}" aria-label="${esc(k.name)}">${av(k)}${k.id===c.id?`<b>${esc(k.name)}</b>`:''}</button>`).join('');
-  let h=`<header class="top"><div class="top-row"><div class="kids">${kids}</div><span class="ver">v${VERSION}</span></div>`;
-  h+=`<div class="bal"><span class="st">${star}</span><b>${T.balance}</b><span>${T.balance===1?'star':'stars'} to spend</span></div>`;
-  if(ui.tab==='today'){
+  let h=`<header class="top"><div class="top-row"><div class="kids">${kids}</div>${lock}</div>`;
+  h+=`<button class="bal" data-act="bonus" aria-label="${T.balance} stars to spend"><span class="st">${star}</span><b>${T.balance}</b><span>${T.balance===1?'star':'stars'} to spend</span></button>`;
+  if(ui.tab==='today'||ui.tab==='rewards'){
     const g=goalFor(c.id);
     if(g){
-      const{r,st}=g,pct=Math.round(100*st.have/st.need);
-      const right=r.type==='shop'?(st.can?'Ready to get':st.left+' to go'):st.ready?'Reached':st.left+' to go';
-      h+=`<button class="goal" data-act="tab" data-id="rewards"><div class="goal-t"><span>${esc(r.emoji)} ${esc(r.name)}</span><span>${right}</span></div><div class="bar"><i style="width:${st.ready||st.can?100:pct}%"></i></div></button>`;
+      const{r,st}=g,pct=st.ready||st.can?100:Math.round(100*st.have/st.need);
+      h+=`<button class="goal" data-act="tab" data-id="rewards"><div class="goal-t"><span>${esc(r.emoji)} ${esc(r.name)}</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="goal-s">${goalText(r,st)}</div></button>`;
     }
   }
   return h+'</header>';
@@ -693,51 +804,68 @@ function headerHTML(){
 /* ---------- today ---------- */
 function pips(sid,n,total){
   let h='<span class="pips">';
-  for(let i=0;i<total;i++)h+=`<span class="${i<n?'':'off'}" style="${i<n?'':'opacity:.2;filter:grayscale(1)'}">${stamp(sid)}</span>`;
+  for(let i=0;i<total;i++)h+=`<span style="${i<n?'':ghostStyle}">${stamp(sid)}</span>`;
   return h+'</span>';
 }
 function taskRow(t,c,d){
   const st=status(t,c,d),sid=stampFor(t,c),cat=catById(t.cat),col=cat?cat.color:COLORS[7];
   let sub=`<span class="pill">${star}+${t.stars}</span>`;
-  if(t.freq==='daily'&&t.perDay>1)sub+=pips(sid,st.n,t.perDay)+`<span>${st.n} of ${t.perDay} today</span>`;
-  else if(t.freq==='weekly')sub+=(t.perWeek>1?pips(sid,st.count,t.perWeek):'')+`<span>${st.done?'Done for this week':st.count+' of '+t.perWeek+' this week'}</span>`;
-  else if(t.freq==='interval')sub+=`<span>${st.done?(st.nextIn===1?'Next one tomorrow':'Next one in '+st.nextIn+' days'):'Every '+t.every+' days'}</span>`;
-  else if(t.freq==='anytime')sub+=st.n?pips(sid,st.n,st.n)+`<span>${st.n} today</span>`:'<span>Any time</span>';
+  if(t.freq==='daily'&&t.perDay>1)sub+=pips(sid,st.n,t.perDay);
+  else if(t.freq==='weekly')sub+=(t.perWeek>1?pips(sid,st.count,t.perWeek):'')+`<span>${st.done?'Done this week':'this week'}</span>`;
+  else if(t.freq==='interval'&&st.done)sub+=`<span>${st.nextIn===1?'Next one tomorrow':'Next in '+st.nextIn+' days'}</span>`;
+  else if(t.freq==='anytime'&&st.n)sub+=pips(sid,st.n,st.n);
   let slot;
-  if(st.bonus&&st.can)slot=`<span class="slot"><span class="hole" style="opacity:.16;filter:grayscale(1)">${stamp(sid)}</span><span class="plus">+</span></span>`;
+  if(st.bonus&&st.can)slot=`<span class="slot"><span class="hole" style="${ghostStyle}">${stamp(sid)}</span><span class="plus">+</span></span>`;
   else{
     const e=st.on?shownEntry(t,c,d):null,pop=ui.pop===t.id+'|'+d?' pop':'';
-    slot=`<span class="slot"><span class="hole" style="opacity:.16;filter:grayscale(1)">${stamp(sid)}</span>${st.on?`<span class="stick${pop}" style="--rot:${e?e.r||0:0}deg">${stamp(e&&e.st||sid)}</span>`:''}</span>`;
+    slot=`<span class="slot"><span class="hole" style="${ghostStyle}">${stamp(sid)}</span>${st.on?`<span class="stick${pop}" style="--rot:${e?e.r||0:0}deg">${stamp(e&&e.st||sid)}</span>`:''}</span>`;
   }
   return`<button class="task ${st.on?'done':''}" data-act="tick" data-id="${t.id}" aria-label="${esc(t.name)}${st.on?', done':''}"><span class="tile" style="${tint(col)}">${esc(t.emoji)}</span><span class="tx"><b>${esc(t.name)}</b><span class="sub">${sub}</span></span>${slot}</button>`;
 }
 function renderToday(){
-  const c=kid().id,d=ui.date,td=today();
-  const label=d===td?'Today':d===addDays(td,-1)?'Yesterday':niceDate(d);
-  let h=`<div class="datebar"><button data-act="day" data-id="-1" aria-label="Previous day">${I.left}</button><div>${label}<small>${d===td||d===addDays(td,-1)?niceDate(d):(d!==td?'<span data-act="day" data-id="0" style="color:var(--blue)">Back to today</span>':'')}</small></div><button data-act="day" data-id="1" aria-label="Next day" ${d>=td?'disabled':''}>${I.right}</button></div>`;
-  const list=S.tasks.filter(t=>scheduled(t,c,d));
-  if(!list.length)return h+`<div class="card empty"><b>Nothing to do on this day</b>Add tasks in Setup, or check which days they are set for.</div>`;
+  const k=kid(),c=k.id,d=ui.date,td=today(),past=d!==td;
+  let h;
+  /* the day arrows stay folded away until the date is tapped, so a child stays on today */
+  if(!past&&!ui.dayNav)h=`<div class="datebar solo"><button class="daylabel" data-act="dayNav" aria-label="Today, ${niceDate(d)}. Tap to look at another day">Today<small>${niceDate(d)}</small></button></div>`;
+  else h=`<div class="datebar ${past?'past':''}"><button class="arrow" data-act="day" data-id="-1" aria-label="Previous day">${I.left}</button><div>${past?(d===addDays(td,-1)?'Yesterday':niceDate(d)):'Today'}<small>${past&&d===addDays(td,-1)||!past?niceDate(d):'A past day'}</small></div><button class="arrow" data-act="day" data-id="1" aria-label="Next day" ${past?'':'disabled'}>${I.right}</button></div>${past?`<button class="btn wide" data-act="day" data-id="0" style="margin-bottom:12px">Back to today</button>`:''}`;
+  const mine=S.tasks.filter(t=>forChild(t,c));
+  if(!mine.length)return h+`<div class="card empty"><b>No tasks for ${esc(k.name)} yet</b>A grown-up can add them in Setup.<br><br><button class="btn" data-act="goSetup">Add tasks</button></div>`;
+  const list=mine.filter(t=>scheduled(t,c,d));
+  if(!list.length)return h+`<div class="card empty"><b>Nothing to do ${past?'on this day':'today'}</b>Enjoy the day off.</div>`;
+  if(!past&&!S.settings.tipToday)h+=`<div class="card tip"><span>Tap a task to stamp it.${S.settings.turn?' Press and hold to turn the stamp first.':''}</span><button class="btn sm ghost" data-act="tipOk">Got it</button></div>`;
   const daily=dailyOn(c,d);
   if(daily.length){
     const done=daily.filter(t=>ticks(c,t.id,d)>=t.perDay).length,perfect=done===daily.length,b=S.settings.perfectBonus|0;
-    h+=`<div class="card"><div class="sum ${perfect?'perfect':''}"><b>${done} of ${daily.length} done</b><div class="bar lt"><i style="width:${100*done/daily.length}%"></i></div></div><div class="sum-n">${perfect?(b?'Perfect day! '+plural(b,'bonus star')+' added':'Perfect day! Everything is done'):b?'Finish every daily task for '+plural(b,'bonus star'):plural(daily.length-done,'task')+' to go'}</div></div>`;
+    h+=`<div class="card"><div class="sum"><b>${done} of ${daily.length}</b><div class="bar lt"><i style="width:${100*done/daily.length}%"></i></div>${perfect?`<span class="pill ok">Perfect day${b?' +'+b:''}</span>`:b?`<span class="pill" aria-label="${plural(b,'bonus star')} for finishing them all">${star}+${b}</span>`:''}</div></div>`;
   }
-  const groups=[...S.categories.map(k=>({k,items:list.filter(t=>t.cat===k.id)})),{k:null,items:list.filter(t=>!catById(t.cat))}];
+  const groups=[...S.categories.map(g=>({k:g,items:list.filter(t=>t.cat===g.id)})),{k:null,items:list.filter(t=>!catById(t.cat))}];
   for(const g of groups){
     if(!g.items.length)continue;
-    const dn=g.items.filter(t=>status(t,c,d).on).length;
-    h+=`<div class="sec">${g.k?`<span class="mini" style="${tint(g.k.color)}">${esc(g.k.emoji)}</span>${esc(g.k.name)}`:'Other tasks'}<small>${dn} of ${g.items.length}</small></div>`;
+    h+=`<div class="sec">${g.k?`<span class="mini" style="${tint(g.k.color)}">${esc(g.k.emoji)}</span>${esc(g.k.name)}`:'Other tasks'}</div>`;
     h+=g.items.map(t=>taskRow(t,c,d)).join('');
   }
-  return h+`<p class="note" style="text-align:center;margin-top:14px">Tap to stamp. Press and hold to turn the stamp first.</p>`;
+  return h;
 }
-function slotCenter(id){const el=$(`.task[data-id="${id}"] .slot`)||$(`.cell[data-key="${id}"]`);if(!el)return null;const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}}
+function slotEl(id){return $(`.task[data-id="${id}"] .slot`)||$(`.cell[data-key="${id}"]`)}
+function slotCenter(id){const el=slotEl(id);if(!el)return null;const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}}
+function wiggle(id){const el=slotEl(id);if(!el)return;el.classList.remove('wig');void el.offsetWidth;el.classList.add('wig')}
+/* run a change that can be taken back from the toast */
+function withUndo(msg,fn){
+  const snap=JSON.stringify(S);fn();
+  toast(msg,'Undo',()=>{S=normalise(JSON.parse(snap));save();render()});
+}
 function doTick(tid,d,rot,key){
   const c=kid().id,t=taskById(tid);if(!t)return;
-  const st=status(t,c,d);
+  const st=status(t,c,d),edit=ui.tab==='chart';
   if(!st.can){
-    if(st.n>0)return askRemove(t,c,d);
-    return toast(t.freq==='weekly'?'Already done for this week':t.freq==='interval'?'Done. Next one in '+plural(st.nextIn,'day'):'All done for today');
+    if(st.n>0){
+      const off=()=>parent(()=>{removeTick(t,c,d);snd('undo');render()},needParent(d));
+      if(edit)return withUndo('Stamp taken off',()=>{removeTick(t,c,d);snd('undo');render()});
+      wiggle(key||t.id);
+      return toast(st.bonus?"That's all for today":'Already stamped','Take off',off);
+    }
+    wiggle(key||t.id);
+    return toast(t.freq==='weekly'?'Done for this week':t.freq==='interval'?'Done. Next one in '+plural(st.nextIn,'day'):'All done for today');
   }
   parent(()=>{
     const bonus=addTick(t,c,d,rot==null?tilt():rot);
@@ -745,28 +873,25 @@ function doTick(tid,d,rot,key){
     const p=slotCenter(key||t.id);if(p)burst(p.x,p.y,14);
     snd('tick');
     const news=newlyReached(c);save();
-    if(bonus>0){toast('Perfect day! '+plural(S.settings.perfectBonus,'bonus star')+' added');const m=$('.sum');if(m){const r=m.getBoundingClientRect();setTimeout(()=>burst(r.left+r.width/2,r.top,26),250)}}
-    else toast('Stamped: '+t.name,'Undo',()=>{removeTick(t,c,d);render()});
+    if(bonus>0){toast('Perfect day! '+plural(S.settings.perfectBonus,'bonus star'));const m=$('.sum');if(m){const r=m.getBoundingClientRect();setTimeout(()=>burst(r.left+r.width/2,r.top,26),250)}}
+    else toast('','Undo',()=>{removeTick(t,c,d);render()},true);
     if(news.length){render();setTimeout(()=>celebrate(news,c),bonus>0?900:550)}
   },needParent(d));
-}
-function askRemove(t,c,d){
-  parent(()=>confirmSheet('Take this stamp off?',`${esc(t.name)}, ${niceDate(d)}. The ${plural(t.stars,'star')} will come off too.`,'Take it off',()=>{removeTick(t,c,d);snd('undo');render()},true),needParent(d));
 }
 
 /* ---------- chart ---------- */
 function renderChart(){
-  const c=kid().id,td=today();
+  const k=kid(),c=k.id,td=today(),edit=ui.chartEdit,grown=isGrown();
   if(!ui.week)ui.week=weekStart(td);
   const w=ui.week,days=[...Array(7)].map((_,i)=>addDays(w,i)),thisW=weekStart(td);
   const wl=w===thisW?'This week':w===addDays(thisW,-7)?'Last week':'Week of '+parse(w).getDate()+' '+MONTHN[parse(w).getMonth()];
-  let h=`<div class="datebar"><button data-act="week" data-id="-1" aria-label="Previous week">${I.left}</button><div>${wl}<small>${parse(w).getDate()} ${MONTHN[parse(w).getMonth()]} to ${parse(days[6]).getDate()} ${MONTHN[parse(days[6]).getMonth()]}</small></div><button data-act="week" data-id="1" aria-label="Next week" ${w>=thisW?'disabled':''}>${I.right}</button></div>`;
+  let h=`<div class="datebar"><button class="arrow" data-act="week" data-id="-1" aria-label="Previous week">${I.left}</button><div>${wl}<small>${parse(w).getDate()} ${MONTHN[parse(w).getMonth()]} to ${parse(days[6]).getDate()} ${MONTHN[parse(days[6]).getMonth()]}</small></div><button class="arrow" data-act="week" data-id="1" aria-label="Next week" ${w>=thisW?'disabled':''}>${I.right}</button></div>`;
   const tasks=S.tasks.filter(t=>!t.paused&&forChild(t,c));
   let got=0,poss=0,wkStars=0;
   for(const l of S.log)if(l.c===c&&l.d>=w&&l.d<=days[6])wkStars+=l.s;
-  if(!tasks.length)h+=`<div class="card empty"><b>No tasks yet</b>Add some in Setup and the week's chart will appear here.</div>`;
+  if(!tasks.length)h+=`<div class="card empty"><b>No tasks for ${esc(k.name)} yet</b>A grown-up can add them in Setup.<br><br><button class="btn" data-act="goSetup">Add tasks</button></div>`;
   else{
-    h+=`<div class="card"><table class="grid"><thead><tr><th></th>${days.map(d=>`<th class="${d===td?'td':''}">${DAYN[dow(d)][0]}<b>${parse(d).getDate()}</b></th>`).join('')}</tr></thead><tbody>`;
+    h+=`<div class="card ${edit?'editing':''}"><table class="grid"><thead><tr><th></th>${days.map(d=>`<th class="${d===td?'td':''}">${DAYN[dow(d)][0]}<b>${parse(d).getDate()}</b></th>`).join('')}</tr></thead><tbody>`;
     for(const t of tasks){
       const sid=stampFor(t,c);
       h+=`<tr><td><div class="nm"><span>${esc(t.emoji)}</span><span>${esc(t.name)}</span></div></td>`;
@@ -775,36 +900,42 @@ function renderChart(){
         const n=ticks(c,t.id,d),sch=scheduled(t,c,d),fut=d>td;wk+=n;
         if(t.freq==='daily'&&sch&&!fut){poss++;if(n>=t.perDay)got++}
         const e=n?lastEntry(c,t.id,d):null;
-        const inner=n?`<span style="transform:rotate(${e&&e.r||0}deg);display:block${t.freq==='daily'&&n<t.perDay?';opacity:.45':''}">${stamp(e&&e.st||sid)}</span>${n>1?`<em>${n}</em>`:''}`:(sch&&t.freq==='daily'?'<span class="ring"></span>':sch?'<span class="dotc"></span>':'');
-        h+=`<td><button class="cell" data-act="cell" data-id="${t.id}" data-d="${d}" data-key="${t.id}|${d}" ${fut||!sch?'disabled':''} aria-label="${esc(t.name)} ${niceDate(d)}${n?' done':''}">${inner}</button></td>`;
+        const inner=n?`<span style="transform:rotate(${e&&e.r||0}deg);display:block${t.freq==='daily'&&n<t.perDay?';opacity:.45':''}">${stamp(e&&e.st||sid)}</span>${n>1?`<em>${n}</em>`:''}`:(sch&&!fut&&t.freq==='daily'?'<span class="ring"></span>':sch&&!fut?'<span class="dotc"></span>':'');
+        /* read-only for children; a grown-up turns on editing, and a stamp left on a day that is no longer set can still be taken off */
+        h+=edit?`<td><button class="cell" data-act="cell" data-id="${t.id}" data-d="${d}" data-key="${t.id}|${d}" ${fut||(!sch&&!n)?'disabled':''} aria-label="${esc(t.name)} ${niceDate(d)}${n?', stamped':''}">${inner}</button></td>`:`<td><span class="cell" data-key="${t.id}|${d}">${inner}</span></td>`;
       }
       if(t.freq==='weekly'&&w<=thisW&&days[6]>=t.created){poss+=t.perWeek;got+=Math.min(wk,t.perWeek)}
       h+='</tr>';
     }
-    h+=`</tbody></table></div><p class="note">Tap a square to add or take off a stamp for that day.</p>`;
+    h+=`</tbody></table>${edit?`<div class="editbar"><span>Tap a square to add or take off a stamp.</span><button class="btn sm" data-act="chartDone">Done</button></div>`:''}</div>`;
+    if(!edit)h+=`<div class="rightrow"><button class="btn ghost sm" data-act="chartEdit">${I.lock.replace('<svg','<svg width="15" height="15"')}Fix a day</button></div>`;
   }
   const sp=streak(c,'perfect');
-  h+=`<div class="tiles"><div class="stat"><b>${wkStars}</b><span>stars earned ${w===thisW?'this week':'that week'}</span></div><div class="stat"><b>${poss?got+'/'+poss:'0'}</b><span>tasks done ${w===thisW?'so far':'that week'}</span></div><div class="stat"><b>${sp.cur}</b><span>perfect ${sp.cur===1?'day':'days'} in a row, best ${sp.best}</span></div></div>`;
+  h+=`<div class="tiles"><div class="stat"><b>${wkStars}</b><span>stars ${w===thisW?'this week':'that week'}</span></div><div class="stat"><b>${poss?got+'/'+poss:'0'}</b><span>tasks done</span></div><div class="stat"><b>${sp.cur}</b><span>perfect ${sp.cur===1?'day':'days'} in a row</span></div></div>`;
   /* stars per day, last 14 days */
   const span=[...Array(14)].map((_,i)=>addDays(td,i-13)),per=span.map(d=>S.log.reduce((n,l)=>n+(l.c===c&&l.d===d?l.s:0),0)),mx=Math.max(...per,1),peak=per.indexOf(Math.max(...per));
   const sel=ui.bar>=0?ui.bar:13;
-  h+=`<div class="sec">Stars earned each day<small>last 14 days</small></div><div class="card"><div class="bars">${per.map((v,i)=>`<button class="${i===sel?'sel':''}" data-act="bar" data-id="${i}" aria-label="${niceDate(span[i])}: ${plural(v,'star')}"><i style="height:${Math.round(100*v/mx)}%"></i>${v&&(i===peak||i===sel)?`<em style="bottom:calc(${Math.round(100*v/mx)}% + 3px)">${v}</em>`:''}</button>`).join('')}</div><div class="bars-x">${span.map((d,i)=>`<span class="${i===13?'td':''}">${DAYN[dow(d)][0]}</span>`).join('')}</div><div class="bars-tip">${niceDate(span[sel])}: ${plural(per[sel],'star')}</div></div>`;
-  /* streaks */
+  h+=fold('bars','Stars each day','last 14 days',`<div class="card"><div class="bars">${per.map((v,i)=>`<button class="${i===sel?'sel':''}" data-act="bar" data-id="${i}" aria-label="${niceDate(span[i])}: ${plural(v,'star')}"><i style="height:${Math.round(100*v/mx)}%"></i>${v&&(i===peak||i===sel)?`<em style="bottom:calc(${Math.round(100*v/mx)}% + 3px)">${v}</em>`:''}</button>`).join('')}</div><div class="bars-x">${span.map((d,i)=>`<span class="${i===13?'td':''}">${DAYN[dow(d)][0]}</span>`).join('')}</div><div class="bars-tip">${niceDate(span[sel])}: ${plural(per[sel],'star')}</div></div>`);
+  /* runs that are going right now; best-ever runs sit in the same list */
   const sts=tasks.filter(t=>t.freq==='daily'||t.freq==='weekly').map(t=>({t,s:streak(c,'task:'+t.id)})).filter(x=>x.s.best>0).sort((a,b)=>b.s.cur-a.s.cur||b.s.best-a.s.best);
-  if(sts.length)h+=`<div class="sec">In a row</div><div class="card">${sts.map(({t,s})=>`<div class="lrow"><span class="tile" style="${tint((catById(t.cat)||{}).color||COLORS[7])}">${esc(t.emoji)}</span><span class="tx"><b>${esc(t.name)}</b><span class="sub">Best so far: ${plural(s.best,t.freq==='weekly'?'week':'day')}</span></span><span class="amt">${plural(s.cur,t.freq==='weekly'?'week':'day')}</span></div>`).join('')}</div>`;
+  const going=sts.filter(x=>x.s.cur>0).length;
+  if(sts.length)h+=fold('streaks','In a row',going?going+' going':'none going',`<div class="card">${sts.map(({t,s})=>`<div class="lrow"><span class="tile" style="${tint((catById(t.cat)||{}).color||COLORS[7])}">${esc(t.emoji)}</span><span class="tx"><b>${esc(t.name)}</b><span class="sub">Best so far: ${plural(s.best,t.freq==='weekly'?'week':'day')}</span></span><span class="amt">${plural(s.cur,t.freq==='weekly'?'week':'day')}</span></div>`).join('')}</div>`);
   /* history */
   const f=feed(c);
-  h+=`<div class="sec">History<small>${plural(f.length,'entry','entries')}</small></div>`;
-  if(!f.length)h+=`<div class="card empty">Stamps, bonus stars and rewards will be listed here.</div>`;
+  let hb='';
+  if(!f.length)hb=`<div class="card empty">Stamps, bonus stars and rewards will be listed here.</div>`;
   else{
-    h+='<div class="card">';let last='';
+    hb='<div class="card">';let last='';
     for(const x of f.slice(0,ui.histN)){
-      if(x.d!==last){h+=`<div class="day-h">${x.d===td?'Today':niceDate(x.d)}</div>`;last=x.d}
-      h+=`<button class="lrow" data-act="hist" data-id="${x.kind}:${x.id}"><span class="tile" style="background:var(--soft)">${esc(x.e)}</span><span class="tx"><b>${esc(x.n)}</b>${x.sub?`<span class="sub">${esc(x.sub)}</span>`:''}</span>${x.s?`<span class="amt ${x.s<0?'neg':''}">${x.s>0?'+':'−'}${Math.abs(x.s)}</span>`:''}</button>`;
+      if(x.d!==last){hb+=`<div class="day-h">${x.d===td?'Today':niceDate(x.d)}</div>`;last=x.d}
+      const inner=`<span class="tile" style="background:var(--soft)">${esc(x.e)}</span><span class="tx"><b>${esc(x.n)}</b>${x.sub?`<span class="sub">${esc(x.sub)}</span>`:''}</span>${x.s?`<span class="amt ${x.s<0?'neg':''}">${x.s>0?'+':'−'}${Math.abs(x.s)}</span>`:''}`;
+      hb+=grown?`<button class="lrow" data-act="hist" data-id="${x.kind}:${x.id}">${inner}</button>`:`<div class="lrow">${inner}</div>`;
     }
-    h+='</div>';
-    if(f.length>ui.histN)h+=`<button class="btn ghost wide" data-act="more">Show more</button>`;
+    hb+='</div>';
+    if(f.length>ui.histN)hb+=`<button class="btn ghost wide" data-act="more">Show more</button>`;
+    if(grown)hb=`<p class="note">Tap an entry to remove it.</p>`+hb;
   }
+  h+=fold('hist','History',plural(f.length,'entry','entries'),hb);
   return h;
 }
 function feed(c){
@@ -817,18 +948,18 @@ function feed(c){
 
 /* ---------- rewards ---------- */
 function renderRewards(){
-  const k=kid(),c=k.id,T=totals(c);
+  const k=kid(),c=k.id,T=totals(c),grown=isGrown();
   const all=rewardsFor(c).map(r=>({r,st:rewardState(r,c)}));
   let h='';
   const ready=[];
-  for(const x of all)if(x.r.type!=='shop'&&x.st.ready)ready.push({act:'give',id:x.r.id,e:x.r.emoji,n:x.r.name,sub:(x.r.type==='stars'&&!x.r.repeat?'Level reached':'Reward reached')+(x.st.ready>1?', '+x.st.ready+' to collect':'')});
-  for(const r of S.red)if(r.c===c&&r.kind==='shop'&&!r.given)ready.push({act:'given',id:r.id,e:r.emoji,n:r.name,sub:'Bought for '+plural(r.cost,'star')});
+  for(const x of all)if(x.r.type!=='shop'&&x.st.ready)ready.push({act:'give',id:x.r.id,e:x.r.emoji,n:x.r.name,sub:x.st.ready>1?x.st.ready+' to tick off':''});
+  for(const r of S.red)if(r.c===c&&r.kind==='shop'&&!r.given)ready.push({act:'given',id:r.id,e:r.emoji,n:r.name,sub:''});
   if(ready.length){
-    h+=`<div class="sec">Ready to collect</div>`;
-    h+=ready.map(x=>`<div class="ready" data-ready="${x.act}:${x.id}"><span class="tile">${esc(x.e)}</span><span class="tx"><b style="white-space:normal">${esc(x.n)}</b><span class="sub">${esc(x.sub)}</span></span><button class="btn gold sm" data-act="${x.act}" data-id="${x.id}">${I.check.replace('<svg','<svg width="16" height="16"')}Tick off</button></div>`).join('');
+    h+=`<div class="sec">Reached</div>`;
+    h+=ready.map(x=>`<div class="ready" data-ready="${x.act}:${x.id}"><span class="tile">${esc(x.e)}</span><span class="tx"><b style="white-space:normal">${esc(x.n)}</b>${x.sub?`<span class="sub">${esc(x.sub)}</span>`:''}</span><button class="btn gold sm" data-act="${x.act}" data-id="${x.id}">${I.check.replace('<svg','<svg width="16" height="16"')}Tick off</button></div>`).join('');
   }
-  if(!all.length)h+=`<div class="card empty"><b>No rewards for ${esc(k.name)} yet</b>Add star levels, challenges and things to buy in Setup.</div>`;
-  /* star path */
+  if(!all.length)h+=`<div class="card empty"><b>No rewards for ${esc(k.name)} yet</b>A grown-up can add them in Setup.<br><br><button class="btn" data-act="goSetup">Add rewards</button></div>`;
+  /* star path: everything up to the next level, with further levels folded away */
   const nodes=[];
   for(const{r,st}of all.filter(x=>x.r.type==='stars')){
     if(!r.repeat)nodes.push({r,at:r.every,state:st.claimed>=1?'done':st.count>=1?'rdy':'lock'});
@@ -836,8 +967,10 @@ function renderRewards(){
   }
   nodes.sort((a,b)=>a.at-b.at);
   if(nodes.length){
-    const life=T.life,pts=[{start:true,at:0},...nodes];
-    h+=`<div class="sec">Star path<small>${plural(life,'star')} collected so far</small></div><div class="card"><div class="path">`;
+    const life=T.life,full=[{start:true,at:0},...nodes];
+    const nextI=full.findIndex(n=>n.at>life),hidden=nextI>=0?full.length-1-nextI:0;
+    const pts=hidden>0&&!ui.open.path?full.slice(0,nextI+1):full;
+    h+=`<div class="sec">Star path<small>${plural(life,'star')} collected</small></div><div class="card"><div class="path">`;
     pts.forEach((n,i)=>{
       const nx=pts[i+1],pass=life>=n.at;
       let seg='';if(nx){if(life>=nx.at)seg='full';else if(life>=n.at)seg='part'}
@@ -849,50 +982,48 @@ function renderRewards(){
         h+=`<b>${esc(n.r.name)}</b><div class="sub"><span class="pill">${star}${n.at}</span>`;
         if(n.state==='done')h+=`<span class="pill ok">Ticked off</span>`;
         else if(n.state==='rdy')h+=`<span class="pill">Reached</span>`;
-        else if(pts[i-1]&&life>=pts[i-1].at)h+=`<span>${n.at-life} to go</span>`;
+        else if(i===nextI)h+=`<span>${n.at-life} to go</span>`;
         h+='</div>';
       }
-      if(seg==='part')h+=`<div class="hereline">${av(k)}${esc(k.name)} is here, ${plural(nx.at-life,'star')} from the next one</div>`;
-      else if(!nx&&life>=n.at&&!n.start)h+=`<div class="hereline">${av(k)}${esc(k.name)} made it to the top</div>`;
-      h+=`</div>${n.state==='rdy'?`<button class="btn gold sm act" data-act="give" data-id="${n.r.id}">Tick off</button>`:''}</div>`;
+      if(seg==='part')h+=`<div class="hereline">${av(k)}${esc(k.name)} is here</div>`;
+      else if(!nx&&life>=n.at&&!n.start&&!hidden)h+=`<div class="hereline">${av(k)}${esc(k.name)} made it to the top</div>`;
+      h+=`</div></div>`;
     });
-    h+=`</div></div><p class="note">The path counts every star collected. Spending stars never moves ${esc(k.name)} back.</p>`;
+    h+=`</div>${hidden>0?`<button class="btn ghost sm wide" data-act="fold" data-id="path">${ui.open.path?'Show fewer levels':plural(hidden,'more level')}</button>`:''}</div>`;
   }
   /* challenges */
   const ch=all.filter(x=>x.r.type==='count'||x.r.type==='streak');
-  if(ch.length){
-    h+=`<div class="sec">Challenges</div><div class="card">`;
-    h+=ch.map(({r,st})=>{
-      const sid=k.stamp||'star';
-      const prog=st.finished?`<span class="pill ok">Ticked off</span>`:st.need<=14?`<div class="steps">${[...Array(st.need)].map((_,i)=>`<span style="${i<st.have?'':'opacity:.2;filter:grayscale(1)'}">${stamp(sid)}</span>`).join('')}</div>`:`<div class="bar lt"><i style="width:${100*st.have/st.need}%"></i></div>`;
-      return`<button class="rw" style="width:100%" data-act="rw" data-id="${r.id}"><span class="tile" style="background:var(--soft)">${esc(r.emoji)}</span><span class="tx"><b>${esc(r.name)}</b><span class="sub"><span>${esc(rewardRule(r))}</span>${st.ready?`<span class="pill">Reached</span>`:''}${r.repeat&&st.claimed?`<span class="pill ok">${st.claimed} collected</span>`:''}</span>${prog}</span>${st.finished?'':`<span class="amt">${st.have}/${st.need}</span>`}</button>`;
-    }).join('')+'</div>';
-  }
+  const chRow=({r,st})=>{
+    const sid=k.stamp||'star';
+    const prog=st.finished?`<span class="pill ok">Ticked off</span>`:st.need<=14?`<div class="steps">${[...Array(st.need)].map((_,i)=>`<span style="${i<st.have?'':ghostStyle}">${stamp(sid)}</span>`).join('')}</div>`:`<div class="bar lt"><i style="width:${100*st.have/st.need}%"></i></div>`;
+    return`<button class="rw" style="width:100%" data-act="rw" data-id="${r.id}"><span class="tile" style="background:var(--soft)">${esc(r.emoji)}</span><span class="tx"><b>${esc(r.name)}</b>${st.ready?`<span class="sub"><span class="pill">Reached</span></span>`:''}${prog}</span>${st.finished?'':`<span class="amt">${st.have}/${st.need}</span>`}</button>`;
+  };
+  const chOpen=ch.filter(x=>!x.st.finished),chDone=ch.filter(x=>x.st.finished);
+  if(chOpen.length)h+=`<div class="sec">Challenges</div><div class="card">${chOpen.map(chRow).join('')}</div>`;
   /* shop */
   const shop=all.filter(x=>x.r.type==='shop').sort((a,b)=>a.r.cost-b.r.cost);
   if(shop.length){
-    h+=`<div class="sec">Spend stars<small>${plural(T.balance,'star')} to spend</small></div><div class="card">`;
-    h+=shop.map(({r,st})=>`<div class="rw"><button class="tile" style="background:var(--soft)" data-act="rw" data-id="${r.id}" aria-label="About ${esc(r.name)}">${esc(r.emoji)}</button><button class="tx" data-act="rw" data-id="${r.id}"><b>${esc(r.name)}</b><span class="sub"><span class="pill">${star}${r.cost}</span><span>${st.can?'Enough stars':st.left+' more to go'}</span>${S.goal[c]===r.id?'<span class="pill gr">Goal</span>':''}</span><div class="bar lt"><i style="width:${100*st.have/st.need}%"></i></div></button><button class="btn sm ${st.can?'gold':'ghost'}" data-act="buy" data-id="${r.id}" ${st.can?'':'disabled'}>Get it</button></div>`).join('')+'</div>';
+    h+=`<div class="sec">Spend stars</div><div class="card">`;
+    h+=shop.map(({r,st})=>`<div class="rw"><button class="tile" style="background:var(--soft)" data-act="rw" data-id="${r.id}" aria-label="About ${esc(r.name)}">${esc(r.emoji)}</button><button class="tx" data-act="rw" data-id="${r.id}"><b>${esc(r.name)}</b><span class="sub"><span class="pill">${star}${r.cost}</span>${st.can?'':`<span>${st.left} to go</span>`}</span><div class="bar lt"><i style="width:${100*st.have/st.need}%"></i></div></button><button class="btn sm ${st.can?'gold':'ghost'}" data-act="buy" data-id="${r.id}" ${st.can?'':'disabled'}>Get it</button></div>`).join('')+'</div>';
   }
-  /* shelf */
+  /* things already ticked off, folded away */
   const got=S.red.filter(r=>r.c===c&&(r.kind==='auto'||r.given)).sort((a,b)=>b.ts-a.ts);
-  if(got.length){
-    h+=`<div class="sec">Collected<small>${plural(got.length,'reward')}</small></div><div class="card"><div class="shelf">${got.slice(0,16).map(r=>`<div><span>${esc(r.emoji||'🎁')}</span><small>${esc(r.name)}</small><i>${I.check}</i></div>`).join('')}</div></div>`;
-  }
-  h+=`<button class="btn ghost wide" data-act="bonus" style="margin-top:6px">Give or take off stars</button>`;
+  if(got.length||chDone.length)h+=fold('shelf','Ticked off',got.length+chDone.length,(chDone.length?`<div class="card">${chDone.map(chRow).join('')}</div>`:'')+(got.length?`<div class="card"><div class="shelf">${got.slice(0,24).map(r=>`<div><span>${esc(r.emoji||'🎁')}</span><small>${esc(r.name)}</small><i>${I.check}</i></div>`).join('')}</div></div>`:''));
+  if(grown)h+=`<button class="btn ghost wide" data-act="bonus" style="margin-top:6px">Give or take off stars</button>`;
   return h;
 }
-function giveReward(rid,el){
+function giveReward(rid){
   const c=kid().id,r=rewardById(rid);if(!r)return;
   if(rewardState(r,c).ready<1)return;
   parent(()=>{
+    if(!$(`[data-ready="give:${rid}"]`))render();
     S.red.push({id:uid(),c,rid:r.id,kind:'auto',name:r.name,emoji:r.emoji,cost:0,d:today(),ts:Date.now(),given:true});
     save();stampOff(`[data-ready="give:${rid}"]`,`.node.rdy[data-node="${rid}"]`);
-  },!!S.settings.pin);
+  });
 }
 function markGiven(id){
   const r=S.red.find(x=>x.id===id);if(!r)return;
-  parent(()=>{r.given=true;r.ts=Date.now();save();stampOff(`[data-ready="given:${id}"]`)},!!S.settings.pin);
+  parent(()=>{if(!$(`[data-ready="given:${id}"]`))render();r.given=true;r.ts=Date.now();save();stampOff(`[data-ready="given:${id}"]`)});
 }
 /* the tick-off moment: a stamp lands on the card, the path medal gets its tick, then the page refreshes */
 function stampOff(cardSel,nodeSel){
@@ -904,11 +1035,7 @@ function stampOff(cardSel,nodeSel){
     const r=card.getBoundingClientRect();setTimeout(()=>burst(r.right-52,r.top+r.height/2,22),260);
   }
   const node=nodeSel&&$(nodeSel);
-  if(node){
-    const m=$('.medal',node);m.insertAdjacentHTML('beforeend',`<span class="tick pop">${I.check}</span>`);
-    const b=$('.act',node);if(b)b.style.visibility='hidden';
-    if(!card){const r=m.getBoundingClientRect();setTimeout(()=>burst(r.left+22,r.top+22,22),200)}
-  }
+  if(node)$('.medal',node).insertAdjacentHTML('beforeend',`<span class="tick pop">${I.check}</span>`);
   setTimeout(render,1150);
 }
 function buyReward(rid){
@@ -916,13 +1043,14 @@ function buyReward(rid){
   parent(()=>confirmSheet(`Spend ${plural(r.cost,'star')}?`,`${esc(r.emoji)} ${esc(r.name)}<small>${esc(kid().name)} will have ${plural(totals(c).balance-r.cost,'star')} left.</small>`,'Spend stars',()=>{
     S.red.push({id:uid(),c,rid:r.id,kind:'shop',name:r.name,emoji:r.emoji,cost:r.cost,d:today(),ts:Date.now(),given:false});
     save();newlyReached(c,true);save();render();snd('reward');rain(60);toast('Got it! Tick it off once it has been given.');
-  }),!!S.settings.pin);
+  }));
 }
 function rewardSheet(rid){
   const c=kid().id,r=rewardById(rid);if(!r)return;
   const st=rewardState(r,c),isGoal=S.goal[c]===r.id;
-  sheet({title:r.emoji+' '+r.name,body:`<p class="msg">${esc(rewardRule(r))}<small>${r.type==='shop'?(st.can?'There are enough stars to get this now.':st.left+' more stars needed.'):st.finished?'Collected.':st.have+' of '+st.need+' so far.'}</small></p>`,
-    foot:`<button class="btn ghost" data-act="editReward" data-id="${r.id}">Edit</button><button class="btn" data-act="goal" data-id="${r.id}">${isGoal?'Stop showing as goal':'Show as goal on Today'}</button>`});
+  const note=r.type==='shop'?'Getting it spends the stars.':r.type==='stars'?'This counts every star collected. Spending stars never moves anyone back.':'';
+  sheet({title:r.emoji+' '+r.name,body:`<p class="msg">${esc(rewardRule(r))}<small>${st.finished?'Ticked off.':esc(goalText(r,st))+'.'}${note?' '+note:''}</small></p>`,
+    foot:`${isGrown()?`<button class="btn ghost" data-act="editReward" data-id="${r.id}">Edit</button>`:''}<button class="btn" data-act="goal" data-id="${r.id}">${isGoal?'Stop showing as goal':'Show as goal on Today'}</button>`});
 }
 
 /* ---------- celebration ---------- */
@@ -943,41 +1071,61 @@ function nextCele(){
   const kick=r.type==='stars'&&!r.repeat?'Level reached':'Reward reached';
   const line=`Well done, ${esc(ch.name)}! ${esc(wonLine(r))}.`;
   const d=document.createElement('div');d.className='cele';d.setAttribute('role','dialog');
-  d.innerHTML=`<div class="rays"></div><div class="cele-in"><div class="badge"><svg viewBox="0 0 24 24"><path d="${STAR_D}" fill="#FFC42E" stroke="#FFC42E" stroke-width="3.400" stroke-linejoin="round"/><path d="${STAR_D}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".5"/></svg><span>${esc(r.emoji)}</span></div><div class="kick">${kick}</div><h2>${esc(r.name)}</h2><p>${line}</p><button class="btn gold" data-act="celeOk">Hooray!</button></div>`;
+  d.innerHTML=`<div class="rays"></div><div class="cele-in"><div class="badge"><svg viewBox="0 0 24 24"><path d="${STAR_D}" fill="#FFC42E" stroke="#FFC42E" stroke-width="3.400" stroke-linejoin="round"/><path d="${STAR_D}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".5"/></svg><span>${esc(r.emoji)}</span></div><div class="kick">${kick}</div><h2>${esc(r.name)}</h2><p>${line}</p><div class="cele-btns"><button class="btn gold" data-act="celeOk">Hooray!</button><button class="btn clear" data-act="celeSee">See rewards</button></div></div>`;
   document.body.appendChild(d);
   snd('reward');rain(110);setTimeout(()=>rain(60),700);
 }
 
 /* ---------- toast ---------- */
 let toastT=0,toastFn=null;
-function toast(msg,act,fn){
-  const el=$('#toast');clearTimeout(toastT);toastFn=fn||null;
-  el.innerHTML=`<div><span>${esc(msg)}</span>${act?`<button data-act="toastAct">${esc(act)}</button>`:''}</div>`;
-  toastT=setTimeout(()=>{el.innerHTML='';toastFn=null},act?5200:Math.max(2600,msg.length*65));
+function clearToast(){clearTimeout(toastT);$('#toast').innerHTML='';$('#toast').className='';toastFn=null}
+/* mini: a small undo pill tucked in the corner, so it never covers the next task */
+function toast(msg,act,fn,mini){
+  const el=$('#toast');clearTimeout(toastT);toastFn=fn||null;el.className=mini?'mini':'';
+  el.innerHTML=mini?`<button data-act="toastAct" aria-label="${esc(act)}">${I.undo}${esc(act)}</button>`:`<div><span>${esc(msg)}</span>${act?`<button data-act="toastAct">${esc(act)}</button>`:''}</div>`;
+  toastT=setTimeout(clearToast,mini?3200:act?5200:Math.max(2600,msg.length*65));
 }
 
 /* ---------- sheets ---------- */
-let sheetState=null;
+let sheetState=null,confirmState=null;
 function sheet(o){
   closeSheet();
   const d=document.createElement('div');d.className='back';d.id='sheet';
   d.innerHTML=`<div class="sheet" role="dialog" aria-label="${esc(o.title)}"><div class="sheet-h"><h2>${esc(o.title)}</h2><button class="x" data-act="close" aria-label="Close">${I.x}</button></div><div class="sheet-b">${o.body||''}</div>${o.foot?`<div class="sheet-f">${o.foot}</div>`:''}</div>`;
   document.body.appendChild(d);sheetState=o;
 }
-function closeSheet(){const s=$('#sheet');if(s)s.remove();sheetState=null;form=null}
+function closeSheet(){closeConfirm();const s=$('#sheet');if(s)s.remove();sheetState=null;form=null;holdFn=null}
+/* a question laid over whatever is open: Cancel goes back to it untouched, OK closes both and carries on */
 function confirmSheet(title,html,ok,fn,danger){
-  sheet({title,body:`<p class="msg">${html}</p>`,foot:`<button class="btn ghost" data-act="close">Cancel</button><button class="btn ${danger?'danger':''}" data-act="ok">${esc(ok)}</button>`,ok:fn});
+  closeConfirm();
+  const d=document.createElement('div');d.className='back over';d.id='confirm';
+  d.innerHTML=`<div class="sheet" role="alertdialog" aria-label="${esc(title)}"><div class="sheet-h"><h2>${esc(title)}</h2><button class="x" data-act="close" aria-label="Close">${I.x}</button></div><div class="sheet-b"><p class="msg">${html}</p></div><div class="sheet-f"><button class="btn ghost" data-act="close">Cancel</button><button class="btn ${danger?'danger':''}" data-act="ok">${esc(ok)}</button></div></div>`;
+  document.body.appendChild(d);confirmState={fn};
 }
+function closeConfirm(){const s=$('#confirm');if(s)s.remove();confirmState=null}
 
-/* ---------- parent PIN ---------- */
+/* ---------- grown-up controls: a one-second hold, or the PIN if one is set ---------- */
 function parent(fn,need){
-  if(!need||!S.settings.pin||Date.now()<ui.unlocked)return fn();
-  pinPad('Parent PIN','Enter the PIN to carry on.',p=>{if(p!==S.settings.pin)return false;ui.unlocked=Date.now()+5*60e3;closeSheet();fn();return true});
+  if(need===false||isGrown())return fn();
+  if(S.settings.pin)return pinPad('Parent PIN','Enter the PIN to carry on.',p=>{if(p!==S.settings.pin)return false;unlock();closeSheet();fn();return true},true);
+  holdGate(fn);
 }
+let holdFn=null,holdT=0;
+function holdGate(fn){
+  sheet({title:'Grown-ups only',body:`<p class="msg" style="text-align:center">Press and hold the button for one second.</p><button class="holdbtn" id="hold" aria-label="Press and hold for one second"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="ring" cx="50" cy="50" r="45"/></svg><span>${I.lock}</span></button><p class="hint" style="text-align:center;margin-top:14px">For a stronger lock, set a PIN in Setup, under More.</p>`});
+  holdFn=fn;
+}
+function holdStart(){
+  const b=$('#hold');if(!b||!holdFn)return;
+  b.classList.add('holding');clearTimeout(holdT);
+  /* the finger is still down when the sheet goes, so the tap that follows its release must not land on whatever is underneath */
+  holdT=setTimeout(()=>{const fn=holdFn;ui.eatClick=true;unlock();closeSheet();if(fn)fn()},1000);
+}
+function holdEnd(){clearTimeout(holdT);const b=$('#hold');if(b)b.classList.remove('holding')}
 let pinBuf='',pinCb=null;
-function pinPad(title,msg,cb){
+function pinPad(title,msg,cb,gate){
   pinBuf='';pinCb=cb;
-  sheet({title,body:`<p class="msg" style="text-align:center">${esc(msg)}</p><div class="pin-dots">${'<i></i>'.repeat(4)}</div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="pin" data-id="${n}">${n}</button>`).join('')}<span></span><button data-act="pin" data-id="0">0</button><button data-act="pin" data-id="del" aria-label="Delete">⌫</button></div>`});
+  sheet({title,body:`<p class="msg" style="text-align:center">${esc(msg)}</p><div class="pin-dots">${'<i></i>'.repeat(4)}</div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="pin" data-id="${n}">${n}</button>`).join('')}<span></span><button data-act="pin" data-id="0">0</button><button data-act="pin" data-id="del" aria-label="Delete">⌫</button></div>${gate?`<button class="linkbtn" data-act="forgotPin">Forgot the PIN?</button>`:''}`});
 }
 function pinKey(k){
   if(k==='del')pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=k;
@@ -988,40 +1136,58 @@ function pinKey(k){
   }
 }
 function setPin(){
-  pinPad('Choose a PIN','Pick 4 numbers. There is no way to recover a forgotten PIN, so keep a backup file.',a=>{
+  pinPad('Choose a PIN','Pick 4 numbers. If it is ever forgotten, importing a backup file gets you back in, so export one now and then.',a=>{
     setTimeout(()=>pinPad('Enter it again','Type the same 4 numbers once more.',b=>{
       if(a!==b){toast('The two PINs did not match');closeSheet();return true}
-      S.settings.pin=a;ui.unlocked=Date.now()+5*60e3;save();closeSheet();render();toast('PIN set');return true;
+      S.settings.pin=a;ui.unlocked=0;save();closeSheet();render();toast('PIN set. The grown-up controls are now locked.');return true;
     }),150);return true;
   });
+}
+function forgotPin(){
+  sheet({title:'Forgot the PIN?',body:`<p class="msg">Import a Star Chart backup file to get back in.<small>It replaces everything on this device with what is in the file, and clears the PIN. Backup files never contain the PIN.</small><small>No backup file? Remove Star Chart from the Home Screen and add it again to start fresh. That clears everything.</small></p>`,
+    foot:`<button class="btn ghost" data-act="close">Cancel</button><button class="btn" data-act="recoverPick">Import a backup</button>`});
 }
 
 /* ---------- generic form ---------- */
 let form=null;
 function openForm(o){
   form=null;sheet({title:o.title,body:'',foot:`${o.del?`<button class="btn danger" data-act="formDel">Delete</button>`:''}<button class="btn ghost" data-act="close">Cancel</button><button class="btn" data-act="formSave">Save</button>`});
-  form=o;drawForm();
+  form=o;form.open=false;form.x={};form.dirty=false;drawForm();
 }
 function drawForm(){
   const b=$('#sheet .sheet-b');if(!b||!form)return;
-  const ae=document.activeElement,k=ae&&ae.dataset?ae.dataset.k:null,top=b.scrollTop;
+  const ae=document.activeElement,k=ae&&ae.tagName==='INPUT'&&ae.dataset?ae.dataset.k:null,top=b.scrollTop;
   b.innerHTML=form.body(form.d);b.scrollTop=top;
-  if(k){const el=$(`[data-k="${k}"]`,b);if(el&&el.tagName==='INPUT'&&el.type==='text'){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}}}
+  if(k){const el=$(`input[data-k="${k}"]`,b);if(el&&el.type==='text'){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}}}
 }
 const F={
-  text:(k,label,v,ph,max)=>`<label class="f"><span>${label}</span><input type="text" data-k="${k}" value="${esc(v)}" placeholder="${esc(ph||'')}" maxlength="${max||40}" autocomplete="off" autocapitalize="sentences"></label>`,
-  num:(k,label,v,hint)=>`<label class="f"><span>${label}</span><input type="number" inputmode="numeric" data-k="${k}" data-num="1" value="${v}" min="1" max="9999">${hint?`<p class="hint">${hint}</p>`:''}</label>`,
+  text:(k,label,v,ph,max)=>`<label class="f"><span>${label}</span><input type="text" data-k="${k}" value="${esc(v)}" placeholder="${esc(ph||'')}" maxlength="${max||40}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done"></label>`,
+  num:(k,label,v,hint)=>`<label class="f"><span>${label}</span><input type="number" inputmode="numeric" data-k="${k}" data-num="1" value="${v}" min="1" max="9999" enterkeyhint="done">${hint?`<p class="hint">${hint}</p>`:''}</label>`,
   step:(k,label,v,min,max,hint)=>`<div class="f"><span>${label}</span><div class="stepper"><button data-act="fStep" data-k="${k}" data-d="-1" data-min="${min}" data-max="${max}" aria-label="Less">−</button><b>${v}</b><button data-act="fStep" data-k="${k}" data-d="1" data-min="${min}" data-max="${max}" aria-label="More">+</button></div>${hint?`<p class="hint">${hint}</p>`:''}</div>`,
   seg:(k,label,v,opts)=>`<div class="f"><span>${label}</span><div class="seg">${opts.map(([val,l])=>`<button class="${String(v)===String(val)?'on':''}" data-act="fSet" data-k="${k}" data-v="${esc(val)}">${l}</button>`).join('')}</div></div>`,
-  emoji:(k,label,v,list)=>`<div class="f"><span>${label}</span><input type="text" data-k="${k}" value="${esc(v)}" maxlength="8" autocomplete="off" style="width:84px;text-align:center;font-size:24px"><div class="emo">${list.map(e=>`<button class="${e===v?'on':''}" data-act="fSet" data-k="${k}" data-v="${e}">${e}</button>`).join('')}</div></div>`,
+  /* one row of pictures; the last tile opens the full set and a box for typing any emoji */
+  emoji:(k,label,v,list)=>{
+    const open=form&&form.x[k],row=[v,...list.filter(e=>e!==v)].slice(0,7);
+    return`<div class="f"><span>${label}</span>${open?`<input type="text" data-k="${k}" value="${esc(v)}" maxlength="8" autocomplete="off" aria-label="Type any emoji" style="width:84px;text-align:center;font-size:24px" enterkeyhint="done"><div class="emo">${list.map(e=>`<button class="${e===v?'on':''}" data-act="fSet" data-k="${k}" data-v="${e}">${e}</button>`).join('')}</div>`
+      :`<div class="emo">${row.map(e=>`<button class="${e===v?'on':''}" data-act="fSet" data-k="${k}" data-v="${esc(e)}">${esc(e)}</button>`).join('')}<button class="morep" data-act="fX" data-k="${k}" aria-label="More pictures">•••</button></div>`}</div>`;
+  },
   color:(k,label,v)=>`<div class="f"><span>${label}</span><div class="sw">${COLORS.map(c=>`<button class="${c===v?'on':''}" style="--c:${c}" data-act="fSet" data-k="${k}" data-v="${c}" aria-label="Colour"></button>`).join('')}</div></div>`,
   sel:(k,label,v,opts,hint)=>`<label class="f"><span>${label}</span><select data-k="${k}">${opts.map(([val,l])=>`<option value="${esc(val)}" ${String(val)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select>${hint?`<p class="hint">${hint}</p>`:''}</label>`,
   tog:(k,label,v,hint)=>`<button class="togrow" data-act="fSet" data-k="${k}" data-v="${v?'':'1'}" data-bool="1"><span class="tx"><b>${label}</b>${hint?`<small>${hint}</small>`:''}</span><span class="tog ${v?'on':''}"></span></button>`,
-  kids:(d)=>S.children.length<2?'':`<div class="f"><span>Who is it for?</span><div class="chips"><button class="chip ${d.kids.length?'':'on'}" data-act="fSet" data-k="kids" data-v="[]" data-json="1">Everyone</button>${S.children.map(c=>`<button class="chip ${d.kids.includes(c.id)?'on':''}" data-act="fTog" data-k="kids" data-v="${c.id}">${avMini(c)} ${esc(c.name)}</button>`).join('')}</div></div>`,
-  stamps:(k,label,v,own)=>`<div class="f"><span>${label}</span><div class="stampgrid">${own?`<button class="${v?'':'on'}" data-act="fSet" data-k="${k}" data-v=""><span class="own">${esc(own)}</span><small>Their own</small></button>`:''}${STAMPS.map(s=>`<button class="${v===s.id?'on':''}" data-act="fSet" data-k="${k}" data-v="${s.id}">${stamp(s.id)}<small>${s.name}</small></button>`).join('')}</div></div>`
+  kids:(d)=>S.children.length<2?'':`<div class="f"><span>Who is it for?</span><div class="chips"><button class="chip ${d.kids.length?'':'on'}" data-act="fSet" data-k="kids" data-v="[]" data-json="1">Everyone</button>${S.children.map(c=>`<button class="chip ${d.kids.includes(c.id)?'on':''}" data-act="fTog" data-k="kids" data-v="${c.id}">${avMini(c)} ${esc(c.name)}</button>`).join('')}</div>${d.kids.length!==1?`<p class="hint">Shared: a change here changes it for every child it is for.</p>`:''}</div>`,
+  /* the chosen stamp on one row; Change opens the full set */
+  stamps:(k,label,v,own)=>{
+    const open=form&&form.x[k],s=stampById(v);
+    if(!open)return`<div class="f"><span>${label}</span><button class="onerow" data-act="fX" data-k="${k}">${s?stamp(s.id):`<span class="own">${esc(own||'⭐')}</span>`}<b>${s?s.name:'Their own stamp'}</b><span class="lnk">Change</span></button></div>`;
+    return`<div class="f"><span>${label}</span><div class="stampgrid">${own?`<button class="${v?'':'on'}" data-act="fSet" data-k="${k}" data-v=""><span class="own">${esc(own)}</span><small>Their own</small></button>`:''}${STAMPS.map(x=>`<button class="${v===x.id?'on':''}" data-act="fSet" data-k="${k}" data-v="${x.id}">${stamp(x.id)}<small>${x.name}</small></button>`).join('')}</div></div>`;
+  },
+  /* a short list of choices, each with a line saying what it means */
+  pick:(k,label,v,opts)=>`<div class="f"><span>${label}</span><div class="picks">${opts.map(([val,t,sub])=>`<button class="pickrow ${v===val?'on':''}" data-act="fSet" data-k="${k}" data-v="${val}" aria-pressed="${v===val}"><i></i><span class="tx"><b>${t}</b><small>${sub}</small></span></button>`).join('')}</div></div>`,
+  /* the less-used fields, folded under one row that says what is set */
+  more:(sum,html)=>!html?'':`<div class="more ${form.open?'open':''}"><button class="more-h" data-act="fMore" aria-expanded="${!!form.open}">${I.down}<span class="tx"><b>More options</b>${!form.open&&sum?`<small>${esc(sum)}</small>`:''}</span></button>${form.open?`<div class="more-b">${html}</div>`:''}</div>`
 };
 
-/* ---------- setup page ---------- */
+/* ---------- setup ---------- */
 function freqLabel(t){
   if(t.freq==='daily'){
     const d=[...t.days].sort().join('');
@@ -1033,46 +1199,96 @@ function freqLabel(t){
   return'Any time, up to '+t.maxPerDay+' a day';
 }
 const kidsLabel=x=>S.children.length<2?'':(!x.kids.length?'Everyone':x.kids.map(id=>(childById(id)||{}).name).filter(Boolean).join(', '));
+const setupFilter=()=>S.children.length>1&&ui.setupKid&&childById(ui.setupKid)?ui.setupKid:'';
 function renderSetup(){
-  if(S.settings.pin&&Date.now()>=ui.unlocked)return`<div class="card empty"><b>Setup is locked</b>Enter the parent PIN to change children, tasks and rewards.<br><br><button class="btn" data-act="unlock">${I.lock.replace('<svg','<svg width="18" height="18"')}Unlock</button></div>`;
-  const fk=ui.setupKid&&childById(ui.setupKid)?ui.setupKid:'';
-  const show=x=>!fk||forChild(x,fk);
-  let h=`<div class="sec">Children</div><div class="card">${S.children.map(c=>`<button class="lrow" data-act="editChild" data-id="${c.id}">${av(c,'width:38px;height:38px')}<span class="tx"><b>${esc(c.name)}</b><span class="sub">${plural(S.tasks.filter(t=>forChild(t,c.id)).length,'task')}, ${plural(rewardsFor(c.id).length,'reward')}, ${stampById(c.stamp).name.toLowerCase()} stamp</span></span>${I.right.replace('<svg','<svg class="chev"')}</button>`).join('')}</div><button class="btn ghost wide" data-act="editChild" data-id="">Add a child</button>`;
-  if(S.children.length>1)h+=`<div class="sec">Show tasks and rewards for</div><div class="chips" style="margin-bottom:4px"><button class="chip ${fk?'':'on'}" data-act="setupKid" data-id="">All children</button>${S.children.map(c=>`<button class="chip ${fk===c.id?'on':''}" data-act="setupKid" data-id="${c.id}">${avMini(c)} ${esc(c.name)}</button>`).join('')}</div>`;
-  /* tasks, by category */
-  h+=`<div class="sec">Tasks</div>`;
-  const tasks=S.tasks.filter(show);
-  const groups=[...S.categories.map(k=>({k,items:tasks.filter(t=>t.cat===k.id)})),{k:null,items:tasks.filter(t=>!catById(t.cat))}];
-  let any=false;
-  for(const g of groups){
-    if(!g.items.length)continue;any=true;
-    h+=`<div class="card"><div class="day-h">${g.k?esc(g.k.emoji)+' '+esc(g.k.name):'No category'}</div>${g.items.map(t=>`<button class="lrow" data-act="editTask" data-id="${t.id}"><span class="tile" style="${tint(g.k?g.k.color:COLORS[7])}">${esc(t.emoji)}</span><span class="tx"><b>${esc(t.name)}</b><span class="sub"><span>${esc(freqLabel(t))}</span><span class="pill">${star}${t.stars}</span>${t.paused?'<span class="pill gr">Paused</span>':''}${kidsLabel(t)&&!fk?`<span class="pill gr">${esc(kidsLabel(t))}</span>`:''}</span></span>${I.right.replace('<svg','<svg class="chev"')}</button>`).join('')}</div>`;
+  if(!isGrown())return`<div class="card empty"><b>Setup is for grown-ups</b>Children, tasks, rewards and options are changed here.<br><br><button class="btn" data-act="unlock">${I.lock.replace('<svg','<svg width="18" height="18"')}Open Setup</button></div>`;
+  const pages={children:setupChildren,categories:setupCats,options:setupOptions,pin:setupPin,backup:setupBackup,help:setupHelp};
+  return(pages[ui.setupPage]||setupMain)();
+}
+const navRow=(id,title,sum)=>`<button class="lrow" data-act="setupPage" data-id="${id}"><span class="tx"><b>${title}</b><span class="sub">${sum}</span></span>${chev}</button>`;
+function setupMain(){
+  const fk=setupFilter(),show=x=>!fk||forChild(x,fk),s=S.settings;
+  /* a child's name appears on an item when it is shared, or when all children are listed together */
+  const who=x=>{const l=kidsLabel(x);return l&&(!fk||x.kids.length!==1)?`<span class="pill gr">${esc(l)}</span>`:''};
+  let h='';
+  if(S.children.length>1){
+    const cur=childById(fk);
+    h+=`<div class="setup-kids"><div class="chips">${S.children.map(c=>`<button class="chip ${fk===c.id?'on':''}" data-act="setupKid" data-id="${c.id}">${avMini(c)} ${esc(c.name)}</button>`).join('')}<button class="chip ${fk?'':'on'}" data-act="setupKid" data-id="">All</button></div>${cur?`<button class="linkbtn" data-act="editChild" data-id="${cur.id}">Edit ${esc(cur.name)}</button>`:''}</div>`;
+  }else{
+    const c=S.children[0];
+    h+=`<div class="card" style="padding:6px 14px"><button class="lrow" data-act="editChild" data-id="${c.id}">${av(c,'width:38px;height:38px')}<span class="tx"><b>${esc(c.name)}</b><span class="sub">Name, picture and stamp</span></span><span class="lnk">Edit</span></button></div>`;
   }
-  if(!any)h+=`<div class="card empty">No tasks yet.</div>`;
-  h+=`<button class="btn wide" data-act="editTask" data-id="">Add a task</button>`;
-  /* rewards */
-  h+=`<div class="sec">Rewards</div>`;
+  /* tasks, by category, with paused ones folded at the end */
+  const tasks=S.tasks.filter(show),live=tasks.filter(t=>!t.paused),paused=tasks.filter(t=>t.paused);
+  const tRow=(t,col)=>`<button class="lrow" data-act="editTask" data-id="${t.id}"><span class="tile" style="${tint(col)}">${esc(t.emoji)}</span><span class="tx"><b>${esc(t.name)}</b><span class="sub"><span>${esc(freqLabel(t))}</span><span class="pill">${star}${t.stars}</span>${who(t)}</span></span>${chev}</button>`;
+  let tb='';
+  for(const g of[...S.categories.map(k=>({k,items:live.filter(t=>t.cat===k.id)})),{k:null,items:live.filter(t=>!catById(t.cat))}]){
+    if(!g.items.length)continue;
+    tb+=`<div class="card"><div class="day-h">${g.k?esc(g.k.emoji)+' '+esc(g.k.name):'No category'}</div>${g.items.map(t=>tRow(t,g.k?g.k.color:COLORS[7])).join('')}</div>`;
+  }
+  if(!live.length)tb+=`<div class="card empty">No tasks yet. Add one, or pick several from the ready-made list.</div>`;
+  if(paused.length)tb+=fold('paused','Paused',paused.length,`<div class="card">${paused.map(t=>tRow(t,(catById(t.cat)||{}).color||COLORS[7])).join('')}</div>`);
+  tb+=`<button class="btn ghost wide" data-act="presetPick" data-id="${fk}" style="margin-bottom:6px">Pick ready-made tasks</button>`;
+  h+=fold('tasks','Tasks',tasks.length,tb,`<button class="btn sm" data-act="editTask" data-id="">+ Add</button>`);
+  /* rewards, by how they are earned */
   const rw=S.rewards.filter(show);
-  const order={stars:0,count:1,streak:2,shop:3};
-  rw.sort((a,b)=>order[a.type]-order[b.type]||(a.type==='shop'?a.cost-b.cost:a.every-b.every));
-  h+=rw.length?`<div class="card">${rw.map(r=>`<button class="lrow" data-act="editReward" data-id="${r.id}"><span class="tile" style="background:var(--soft)">${esc(r.emoji)}</span><span class="tx"><b>${esc(r.name)}</b><span class="sub"><span>${esc(rewardRule(r))}</span>${kidsLabel(r)&&!fk?`<span class="pill gr">${esc(kidsLabel(r))}</span>`:''}</span></span>${I.right.replace('<svg','<svg class="chev"')}</button>`).join('')}</div>`:`<div class="card empty">No rewards yet.</div>`;
-  h+=`<button class="btn wide" data-act="editReward" data-id="">Add a reward</button>`;
-  /* categories */
-  h+=`<div class="sec">Categories</div><div class="card">${S.categories.map((k,i)=>`<div class="lrow"><button class="tile" style="${tint(k.color)}" data-act="editCat" data-id="${k.id}">${esc(k.emoji)}</button><button class="tx" data-act="editCat" data-id="${k.id}"><b>${esc(k.name)}</b><span class="sub">${plural(S.tasks.filter(t=>t.cat===k.id).length,'task')}</span></button><button class="btn ghost sm" data-act="catUp" data-id="${k.id}" ${i?'':'disabled'} aria-label="Move up">↑</button><button class="btn ghost sm" data-act="catDown" data-id="${k.id}" ${i<S.categories.length-1?'':'disabled'} aria-label="Move down">↓</button></div>`).join('')||'<div class="empty">No categories yet.</div>'}</div><button class="btn ghost wide" data-act="editCat" data-id="">Add a category</button>`;
-  /* options */
+  const rRow=r=>`<button class="lrow" data-act="editReward" data-id="${r.id}"><span class="tile" style="background:var(--soft)">${esc(r.emoji)}</span><span class="tx"><b>${esc(r.name)}</b><span class="sub"><span>${esc(rewardRule(r))}</span>${who(r)}</span></span>${chev}</button>`;
+  const kinds=[['Star levels',r=>r.type==='stars'&&!r.repeat,(a,b)=>a.every-b.every],['Every so many stars',r=>r.type==='stars'&&r.repeat,(a,b)=>a.every-b.every],['Challenges',r=>r.type==='count'||r.type==='streak',()=>0],['Bought with stars',r=>r.type==='shop',(a,b)=>a.cost-b.cost]];
+  let rb='';
+  for(const[title,test,sort]of kinds){const items=rw.filter(test).sort(sort);if(items.length)rb+=`<div class="card"><div class="day-h">${title}</div>${items.map(rRow).join('')}</div>`}
+  if(!rw.length)rb=`<div class="card empty">No rewards yet.</div>`;
+  h+=fold('rewards','Rewards',rw.length,rb,`<button class="btn sm" data-act="editReward" data-id="">+ Add</button>`);
+  /* everything used less often */
+  h+=`<div class="sec">More</div><div class="card" style="padding:6px 14px">
+    ${navRow('children','Children',esc(S.children.map(c=>c.name).join(', ')))}
+    ${navRow('categories','Categories',S.categories.length+', shared by all children')}
+    ${navRow('options','Options',`Bonus ${s.perfectBonus}, sounds ${s.sound?'on':'off'}, week starts ${s.weekStart===1?'Monday':'Sunday'}`)}
+    ${navRow('pin','Parent PIN',s.pin?'On':'Off')}
+    ${navRow('backup','Backup and files','Export, import, start again')}
+    ${navRow('help','Help and about','How it works, version '+VERSION)}
+  </div>`;
+  return h;
+}
+function setupChildren(){
+  return`<div class="card" style="padding:6px 14px">${S.children.map(c=>`<button class="lrow" data-act="editChild" data-id="${c.id}">${av(c,'width:38px;height:38px')}<span class="tx"><b>${esc(c.name)}</b><span class="sub">${plural(S.tasks.filter(t=>forChild(t,c.id)).length,'task')}, ${plural(rewardsFor(c.id).length,'reward')}, ${stampById(c.stamp).name.toLowerCase()} stamp</span></span>${chev}</button>`).join('')}</div><button class="btn wide" data-act="editChild" data-id="">Add a child</button>`;
+}
+function setupCats(){
+  return`<p class="note">Categories group the tasks on Today. They are shared by all children.</p><div class="card" style="padding:6px 14px">${S.categories.map((k,i)=>`<div class="lrow"><button class="tile" style="${tint(k.color)}" data-act="editCat" data-id="${k.id}" aria-label="Edit ${esc(k.name)}">${esc(k.emoji)}</button><button class="tx" data-act="editCat" data-id="${k.id}"><b>${esc(k.name)}</b><span class="sub">${plural(S.tasks.filter(t=>t.cat===k.id).length,'task')}</span></button><button class="btn ghost sm" data-act="catUp" data-id="${k.id}" ${i?'':'disabled'} aria-label="Move up">↑</button><button class="btn ghost sm" data-act="catDown" data-id="${k.id}" ${i<S.categories.length-1?'':'disabled'} aria-label="Move down">↓</button></div>`).join('')||'<div class="empty">No categories yet.</div>'}</div><button class="btn wide" data-act="editCat" data-id="">Add a category</button>`;
+}
+function setupOptions(){
   const s=S.settings;
-  h+=`<div class="sec">Options</div><div class="card">
-    <div class="togrow"><span class="tx"><b>Perfect day bonus</b><small>Extra stars when every daily task is done. 0 turns it off.</small></span><div class="stepper" style="width:132px;flex:none"><button data-act="opt" data-id="bonus-" aria-label="Less">−</button><b>${s.perfectBonus}</b><button data-act="opt" data-id="bonus+" aria-label="More">+</button></div></div>
+  return`<div class="card" style="padding:6px 14px">
+    <div class="togrow"><span class="tx"><b>Perfect day bonus</b><small>Extra stars when every daily task is done. 0 turns it off. Days already finished keep what they earned.</small></span><div class="stepper" style="width:132px;flex:none"><button data-act="opt" data-id="bonus-" aria-label="Less">−</button><b>${s.perfectBonus}</b><button data-act="opt" data-id="bonus+" aria-label="More">+</button></div></div>
+    <button class="togrow" data-act="opt" data-id="turn"><span class="tx"><b>Turn stamps with press and hold</b><small>Off means a tap is the only way to stamp.</small></span><span class="tog ${s.turn?'on':''}"></span></button>
     <button class="togrow" data-act="opt" data-id="sound"><span class="tx"><b>Sounds</b></span><span class="tog ${s.sound?'on':''}"></span></button>
     <button class="togrow" data-act="opt" data-id="confetti"><span class="tx"><b>Confetti</b></span><span class="tog ${s.confetti?'on':''}"></span></button>
     <button class="togrow" data-act="opt" data-id="week"><span class="tx"><b>Week starts on ${s.weekStart===1?'Monday':'Sunday'}</b><small>Tap to change</small></span></button>
-    <button class="togrow" data-act="opt" data-id="pin"><span class="tx"><b>Parent PIN</b><small>${s.pin?'On. Tap to remove it.':'Locks Setup, rewards and changes to past days.'}</small></span><span class="tog ${s.pin?'on':''}"></span></button>
-    ${s.pin?`<button class="togrow" data-act="opt" data-id="pinTick"><span class="tx"><b>Ask for the PIN before every stamp</b><small>Off means children can stamp today's tasks themselves.</small></span><span class="tog ${s.pinTick?'on':''}"></span></button>`:''}
   </div>`;
-  h+=`<div class="sec">Export and import</div><div class="card"><p class="note" style="margin:0 0 10px">Take everything out as a backup, an Excel workbook or CSV files. Edit the workbook or a CSV and bring it back in.</p><div class="frow"><button class="btn" data-act="exportMenu">Export</button><button class="btn ghost" data-act="importPick">Import a file</button></div></div>`;
-  h+=`<div class="sec">Start again</div><div class="card"><div class="frow"><button class="btn ghost" data-act="clearHist">Clear stars and history</button><button class="btn danger" data-act="eraseAll">Erase everything</button></div></div>`;
-  h+=`<div class="card about"><img src="${ICON}" alt=""><div class="tx"><b style="white-space:normal">Star Chart v${VERSION}</b><span class="sub" style="display:block">Everything is kept on this device only. To put it on the Home Screen, tap Share in Safari, then Add to Home Screen.</span></div></div>`;
-  return h;
+}
+function setupPin(){
+  const s=S.settings;
+  return`<p class="note">Grown-up controls cover Setup, ticking off rewards, spending or changing stars, and changing past days. Without a PIN they open with a one-second hold, which stops small children. A PIN stops older ones too.</p><div class="card" style="padding:6px 14px">
+    <button class="togrow" data-act="opt" data-id="pin"><span class="tx"><b>Parent PIN</b><small>${s.pin?'On. Tap to remove it.':'Off. Tap to choose 4 numbers.'}</small></span><span class="tog ${s.pin?'on':''}"></span></button>
+    ${s.pin?`<button class="togrow" data-act="opt" data-id="pinTick"><span class="tx"><b>Ask for the PIN before every stamp</b><small>Off means children can stamp today's tasks themselves.</small></span><span class="tog ${s.pinTick?'on':''}"></span></button>`:''}
+  </div><p class="note">If the PIN is forgotten, tap "Forgot the PIN?" on the PIN screen and import a backup file.</p>`;
+}
+function setupBackup(){
+  const row=(id,t,sub)=>`<button class="lrow" data-act="export" data-id="${id}"><span class="tx"><b>${t}</b>${sub?`<span class="sub">${sub}</span>`:''}</span>${chev}</button>`;
+  return`<div class="card"><p class="note" style="margin:0 0 10px">A backup holds everything in one file. Use it to move to a new phone, or to get back in after a forgotten PIN.</p><div class="frow"><button class="btn" data-act="export" data-id="json">Export backup</button><button class="btn ghost" data-act="importPick">Import a file</button></div></div>
+  <p class="note">These files hold your children's names, photos and what they have done. Keep them somewhere private.</p>`
+  +fold('xl','Excel and CSV','edit and bring back',`<div class="card" style="padding:6px 14px">${row('xlsx','Excel workbook','Children, categories, tasks, rewards, history and options, one sheet each')}${row('csv:Tasks','Tasks as CSV','')}${row('csv:Rewards','Rewards as CSV','')}${row('csv:History','History as CSV','Every stamp, bonus and reward')}${row('csv:Children','Children as CSV','')}${row('csv:Categories','Categories as CSV','')}</div><p class="note">Edit a file, then use "Import a file". Importing replaces the lists that the file contains.</p>`)
+  +fold('again','Start again','clear or erase',`<p class="note">Export a backup first, so there is a way back.</p><button class="btn ghost wide" data-act="clearHist" style="margin-bottom:14px">Clear stars and history</button><button class="btn danger wide" data-act="eraseAll">Erase everything</button><p class="note" style="margin-top:10px">To start one child again, open that child under Children.</p>`);
+}
+function setupHelp(){
+  const p=(t,b)=>`<div class="helpp"><b>${t}</b><p>${b}</p></div>`;
+  return`<div class="card">
+    ${p('Stamps and stars','A child taps a task on Today to stamp it. Each stamp earns the stars shown on the task. Finishing every daily task earns the perfect day bonus.')}
+    ${p('Two star counts','"Stars to spend" goes down when stars are spent on a reward. "Stars collected" only ever goes up, and it is what star levels count.')}
+    ${p('Rewards','Star levels and challenges are reached without spending anything. Rewards under "Spend stars" cost stars. When a reward has been handed over, a grown-up taps "Tick off".')}
+    ${p('Grown-up controls','The lock at the top opens them for five minutes: Setup, ticking off rewards, giving or taking off stars, and fixing a past day on the Chart.')}
+    ${p('Turning a stamp','Press and hold a task, twist with two fingers, and let go. Drag to the cross to cancel.')}
+    ${p('Home Screen','In Safari, tap Share, then "Add to Home Screen". Everything is kept on this device only.')}
+  </div><div class="card about"><img src="${ICON}" alt=""><div class="tx"><b style="white-space:normal">Star Chart v${VERSION}</b><span class="sub" style="display:block">Nothing leaves this device unless you export a file.</span></div></div>`;
 }
 
 /* ---------- edit forms ---------- */
@@ -1080,30 +1296,80 @@ function editChild(id){
   const c=childById(id),n=S.children.length;
   openForm({title:c?'Edit child':'Add a child',d:c?clone(c):{name:'',avatar:AVATARS[n%AVATARS.length],color:COLORS.find(x=>!S.children.some(k=>k.color===x))||COLORS[n%8],stamp:STAMPS[n%STAMPS.length].id},del:!!c,
     body:d=>F.text('name','Name',d.name,'Name',20)+F.emoji('avatar','Picture',d.avatar,AVATARS)
-      +`<div class="f"><span>Or use a photo</span><div class="photo-row">${d.photo?`<span class="av ph" style="--c:${d.color};width:64px;height:64px;background-image:url(${d.photo})"></span>`:''}<button class="btn ghost sm" data-act="photoPick">Choose a photo</button><button class="btn ghost sm" data-act="photoCam">Take a photo</button>${d.photo?`<button class="btn danger sm" data-act="photoClear">Remove</button>`:''}</div><p class="hint">${d.photo?'The photo is used instead of the picture above. ':''}It is cropped to a square from the middle, stays on this device, and is included in backups and exports.</p></div>`
+      +`<div class="f"><span>Or use a photo</span><div class="photo-row">${d.photo?`<span class="av ph" style="--c:${d.color};width:56px;height:56px;background-image:url(${d.photo})"></span>`:''}<button class="btn ghost sm" data-act="photoPick">Choose a photo</button><button class="btn ghost sm" data-act="photoCam">Take a photo</button>${d.photo?`<button class="btn danger sm" data-act="photoClear">Remove</button>`:''}</div><p class="hint">${d.photo?'Used instead of the picture above. ':''}Photos stay on this device and are included in backups and exports.</p></div>`
       +F.color('color','Colour',d.color)+F.stamps('stamp','Stamp',d.stamp)
-      +(c?`<div class="f" style="margin-top:14px"><button class="btn ghost wide" data-act="childReset" data-id="${c.id}">Start ${esc(c.name)} again from zero</button><p class="hint">Clears their stamps, stars and collected rewards. Their tasks and rewards stay.</p></div>`:''),
+      +F.more('Start again from zero',c?`<button class="btn ghost wide" data-act="childReset" data-id="${c.id}">Start ${esc(c.name)} again from zero</button><p class="hint">Clears their stamps, stars and ticked-off rewards. Their tasks and rewards stay.</p>`:''),
     save:d=>{
       if(!d.name.trim())return'Add a name';
       d.name=d.name.trim();d.avatar=d.avatar.trim()||'⭐';
       if(!validPhoto(d.photo)){delete d.photo;if(c)delete c.photo}
-      if(c)Object.assign(c,d);else{d.id=uid();S.children.push(d);S.active=d.id;ui.setupKid=''}
+      if(c)Object.assign(c,d);
+      else{d.id=uid();S.children.push(d);S.active=d.id;ui.setupKid=d.id;form.after=()=>{render();newChildNext(d.id)}}
     },
-    remove:()=>confirmSheet('Delete '+c.name+'?','Their stamps, stars and collected rewards go too. Tasks and rewards that are only for them are deleted.'+(n>1?'':'<small>This is the only child, so the app goes back to its start screen, ready for a new name.</small>'),'Delete',()=>{
+    remove:()=>confirmSheet('Delete '+c.name+'?','Their stamps, stars and ticked-off rewards go too. Tasks and rewards that are only for them are deleted.'+(n>1?'':'<small>This is the only child, so the app goes back to its start screen, ready for a new name.</small>'),'Delete',()=>withUndo('Deleted '+c.name,()=>{
       S.children=S.children.filter(x=>x.id!==c.id);
       for(const k of['log','adj','red'])S[k]=S[k].filter(x=>x.c!==c.id);
       for(const k of['tasks','rewards'])S[k]=S[k].filter(x=>{if(!x.kids.includes(c.id))return true;x.kids=x.kids.filter(i=>i!==c.id);return x.kids.length>0});
       delete S.goal[c.id];for(const k of Object.keys(S.seen))if(k.startsWith(c.id+'|'))delete S.seen[k];
-      S=normalise(S);if(!S.children.length){ui.tab='today';ui.unlocked=0;ui.setupKid='';wel.name=''}save();render();window.scrollTo(0,0);
-    },true)});
+      S=normalise(S);if(!S.children.length){ui.tab='today';ui.unlocked=0;wel.name=''}ui.setupKid=S.children.length>1?S.active:'';save();render();window.scrollTo(0,0);
+    }),true)});
+}
+/* what to do once a new child exists: copy a sibling, pick ready-made tasks, or start empty */
+function newChildNext(id){
+  const c=childById(id);if(!c)return;
+  const others=S.children.filter(x=>x.id!==id&&(S.tasks.some(t=>forChild(t,x.id))||rewardsFor(x.id).length));
+  sheet({title:c.name+' is added',body:`<p class="msg">${esc(c.name)} has no tasks or rewards yet. How would you like to start?</p><div class="card" style="padding:6px 14px">
+    ${others.map(o=>`<button class="lrow" data-act="copyAll" data-id="${o.id}" data-child="${id}">${av(o,'width:38px;height:38px')}<span class="tx"><b>Copy ${esc(o.name)}'s tasks and rewards</b><span class="sub">${plural(S.tasks.filter(t=>forChild(t,o.id)).length,'task')}, ${plural(rewardsFor(o.id).length,'reward')}. Each can be changed afterwards.</span></span>${chev}</button>`).join('')}
+    <button class="lrow" data-act="presetPick" data-id="${id}"><span class="tile" style="background:var(--soft)">📋</span><span class="tx"><b>Pick ready-made tasks</b><span class="sub">Choose several from a list for ages 5 to 10</span></span>${chev}</button>
+    <button class="lrow" data-act="close"><span class="tile" style="background:var(--soft)">✏️</span><span class="tx"><b>Start empty</b><span class="sub">Add tasks and rewards one at a time</span></span>${chev}</button>
+  </div>`});
+}
+function copyAll(from,to){
+  const a=childById(from),b=childById(to);if(!a||!b)return;
+  const map={};
+  for(const t of S.tasks.filter(t=>forChild(t,from))){const n=clone(t);n.id=uid();n.kids=[to];n.created=today();map[t.id]=n.id;S.tasks.push(n)}
+  for(const r of S.rewards.filter(r=>forChild(r,from))){
+    const n=clone(r);n.id=uid();n.kids=[to];
+    if(String(n.scope).startsWith('task:')&&map[n.scope.slice(5)])n.scope='task:'+map[n.scope.slice(5)];
+    S.rewards.push(n);
+  }
+  syncSeenAll();save();closeSheet();render();toast(`Copied ${a.name}'s tasks and rewards to ${b.name}`);
+}
+/* ready-made tasks, several at once */
+let pick=null;
+function presetPick(child){
+  pick={child:child&&childById(child)?child:'',set:new Set()};
+  sheet({title:'Ready-made tasks',body:'',foot:`<button class="btn ghost" data-act="close">Cancel</button><button class="btn" data-act="pickAdd" id="pick-add" disabled>Add tasks</button>`});
+  drawPick();
+}
+function drawPick(){
+  const b=$('#sheet .sheet-b');if(!b||!pick)return;
+  const c=childById(pick.child),top=b.scrollTop;
+  const has=name=>S.tasks.some(t=>(!pick.child||forChild(t,pick.child))&&t.name.toLowerCase()===name.toLowerCase());
+  b.innerHTML=`<p class="msg">Tick the ones to add${c?' for '+esc(c.name):S.children.length>1?' for everyone':''}.<small>Days, stars and names can be changed afterwards.</small></p>`+PRESET_CATS.map((pc,ci)=>`<div class="day-h" style="margin:14px 2px 6px">${pc.emoji} ${esc(pc.name)}</div><div class="card" style="padding:6px 14px">${pc.items.map((it,ii)=>{
+    const key=ci+'.'+ii,on=pick.set.has(key),got=has(it[0]);
+    return`<button class="lrow pickit ${on?'on':''}" data-act="pickTog" data-id="${key}" ${got?'disabled':''} aria-pressed="${on}"><span class="tile" style="${tint(pc.color)}">${it[1]}</span><span class="tx"><b>${esc(it[0])}</b><span class="sub">${got?'Already on the chart':esc(freqLabel(Object.assign({freq:it[2],days:[0,1,2,3,4,5,6],perDay:1,perWeek:1,every:2,maxPerDay:3},it[3])))}</span></span><i class="box">${on?I.check:''}</i></button>`}).join('')}</div>`).join('');
+  b.scrollTop=top;
+  const btn=$('#pick-add');if(btn){btn.disabled=!pick.set.size;btn.textContent=pick.set.size?'Add '+plural(pick.set.size,'task'):'Add tasks'}
+}
+function pickAdd(){
+  if(!pick||!pick.set.size)return;
+  const n=pick.set.size;
+  for(const key of[...pick.set].sort((a,b)=>a.split('.')[0]-b.split('.')[0]||a.split('.')[1]-b.split('.')[1])){
+    const d={preset:key,kids:pick.child?[pick.child]:[],paused:false,created:today(),stamp:''};
+    applyPreset(d);
+    if(d.cat==='__new'){const k=Object.assign({id:uid()},d.newCat);S.categories.push(k);d.cat=k.id}
+    delete d.newCat;delete d.preset;d.id=uid();S.tasks.push(d);
+  }
+  pick=null;ui.open.tasks=true;save();closeSheet();render();toast('Added '+plural(n,'task'));
 }
 function resetChild(id){
   const c=childById(id);if(!c)return;
-  confirmSheet('Start '+c.name+' again?','Every stamp, star and collected reward for '+esc(c.name)+' is cleared. Their tasks and rewards stay, and other children are not touched.<small>Export a backup first to be able to go back.</small>','Start again',()=>{
+  confirmSheet('Start '+c.name+' again?','Every stamp, star and ticked-off reward for '+esc(c.name)+' is cleared. Their tasks and rewards stay, and other children are not touched.','Start again',()=>withUndo(c.name+' is back to zero',()=>{
     for(const k of['log','adj','red'])S[k]=S[k].filter(x=>x.c!==c.id);
     for(const k of Object.keys(S.seen))if(k.startsWith(c.id+'|'))delete S.seen[k];
-    save();render();toast(c.name+' is back to zero');
-  },true);
+    save();render();
+  }),true);
 }
 function loadPhoto(file){
   return new Promise((res,rej)=>{
@@ -1122,7 +1388,7 @@ function editCat(id){
   openForm({title:k?'Edit category':'Add a category',d:k?clone(k):{name:'',emoji:CAT_EMOJI[n%CAT_EMOJI.length],color:COLORS[n%8]},del:!!k,
     body:d=>F.text('name','Name',d.name,'Morning, Chores, Homework…',24)+F.emoji('emoji','Picture',d.emoji,CAT_EMOJI)+F.color('color','Colour',d.color),
     save:d=>{if(!d.name.trim())return'Add a name';d.name=d.name.trim();d.emoji=d.emoji.trim()||'⭐';if(k)Object.assign(k,d);else{d.id=uid();S.categories.push(d)}},
-    remove:()=>confirmSheet('Delete '+k.name+'?','Its tasks are kept and move to "No category".','Delete',()=>{S.categories=S.categories.filter(x=>x.id!==k.id);S=normalise(S);save();render()},true)});
+    remove:()=>confirmSheet('Delete '+k.name+'?','Its tasks are kept and move to "No category".','Delete',()=>withUndo('Deleted '+k.name,()=>{S.categories=S.categories.filter(x=>x.id!==k.id);S=normalise(S);save();render()}),true)});
 }
 /* Ready-made tasks for children of about 5 to 10: [name, picture, how often, extra, stars] */
 const PRESET_CATS=[
@@ -1139,30 +1405,33 @@ function applyPreset(d){
   const k=S.categories.find(x=>x.name.toLowerCase()===pc.name.toLowerCase());
   if(k){d.cat=k.id;d.newCat=null}else{d.cat='__new';d.newCat={name:pc.name,emoji:pc.emoji,color:pc.color}}
 }
+const sameDays=(a,b)=>[...a].sort().join('')===b;
 function editTask(id){
-  const t=taskById(id),def=ui.setupKid||S.active;
-  const d=t?clone(t):{name:'',emoji:'⭐',cat:S.categories[0]?S.categories[0].id:'',freq:'daily',days:[0,1,2,3,4,5,6],perDay:1,perWeek:1,every:2,maxPerDay:3,stars:1,kids:def?[def]:[],paused:false,created:today(),stamp:''};
+  const t=taskById(id),fk=setupFilter(),def=fk||(S.children.length>1?'':S.active);
+  const d=t?clone(t):{name:'',emoji:'⭐',cat:catById(ui.lastCat)?ui.lastCat:(S.categories[0]?S.categories[0].id:''),freq:'daily',days:[0,1,2,3,4,5,6],perDay:1,perWeek:1,every:2,maxPerDay:3,stars:1,kids:def?[def]:[],paused:false,created:today(),stamp:''};
   if(!t)d.preset='';
   openForm({title:t?'Edit task':'Add a task',d,del:!!t,
     change:(k,d)=>{if(k==='preset'&&d.preset!=='')applyPreset(d)},
     body:d=>{
-      let h=t?'':`<label class="f"><span>Pick a ready-made task, or write your own below</span><select data-k="preset"><option value="">My own task</option>${PRESET_CATS.map((pc,ci)=>`<optgroup label="${esc(pc.name)}">${pc.items.map((it,ii)=>`<option value="${ci}.${ii}" ${d.preset===ci+'.'+ii?'selected':''}>${it[1]} ${esc(it[0])}</option>`).join('')}</optgroup>`).join('')}</select><p class="hint">Everything it fills in can be changed before saving.</p></label>`;
-      h+=F.text('name','What is the task?',d.name,'Make my bed',40)+F.emoji('emoji','Picture',d.emoji,TASK_EMOJI);
-      h+=F.sel('cat','Category',d.cat,[...S.categories.map(k=>[k.id,k.emoji+' '+k.name]),...(d.newCat?[['__new',d.newCat.emoji+' '+d.newCat.name+' (new category)']]:[]),['','No category']]);
+      let h=t?'':`<label class="f"><span>Pick a ready-made task, or write your own below</span><select data-k="preset"><option value="">My own task</option>${PRESET_CATS.map((pc,ci)=>`<optgroup label="${esc(pc.name)}">${pc.items.map((it,ii)=>`<option value="${ci}.${ii}" ${d.preset===ci+'.'+ii?'selected':''}>${it[1]} ${esc(it[0])}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
+      h+=F.text('name','What is the task?',d.name,'Make my bed',40)+F.kids(d)+F.emoji('emoji','Picture',d.emoji,TASK_EMOJI);
       h+=F.seg('freq','How often?',d.freq,[['daily','On set days'],['weekly','Times a week'],['interval','Every few days'],['anytime','Any time']]);
       if(d.freq==='daily'){
         const order=S.settings.weekStart===1?[1,2,3,4,5,6,0]:[0,1,2,3,4,5,6];
-        h+=`<div class="f"><span>Which days?</span><div class="chips">${order.map(x=>`<button class="chip day ${d.days.includes(x)?'on':''}" data-act="fTog" data-k="days" data-v="${x}" data-num="1">${DAYN[x]}</button>`).join('')}</div></div>`;
-        h+=F.step('perDay','Times a day',d.perDay,1,5);
+        const quick=[['Every day','0123456','[0,1,2,3,4,5,6]'],['Weekdays','12345','[1,2,3,4,5]'],['Weekends','06','[0,6]']];
+        h+=`<div class="f"><span>Which days?</span><div class="chips" style="margin-bottom:8px">${quick.map(([l,key,v])=>`<button class="chip ${sameDays(d.days,key)?'on':''}" data-act="fSet" data-k="days" data-v="${v}" data-json="1">${l}</button>`).join('')}</div><div class="chips days">${order.map(x=>`<button class="chip day ${d.days.includes(x)?'on':''}" data-act="fTog" data-k="days" data-v="${x}" data-num="1">${DAYN[x]}</button>`).join('')}</div></div>`;
       }else if(d.freq==='weekly')h+=F.step('perWeek','Times a week',d.perWeek,1,7,'Any days of the week count, once a day.');
       else if(d.freq==='interval')h+=F.step('every','Every how many days?',d.every,2,60,'It comes back onto the list that many days after it was last done.');
       else h+=F.step('maxPerDay','Most times in one day',d.maxPerDay,1,10,'For bonus things that can happen any time, such as being kind.');
       h+=F.step('stars','Stars each time',d.stars,1,50);
-      h+=F.kids(d);
-      h+=F.stamps('stamp','Stamp',d.stamp,d.kids.length===1?(childById(d.kids[0])||{}).avatar:'👧');
-      h+=`<label class="f"><span>Counts from</span><input type="date" data-k="created" value="${d.created}" max="${today()}"><p class="hint">Days before this date are left blank on the chart.</p></label>`;
-      h+=`<div class="card" style="padding:4px 14px">${F.tog('paused','Paused',d.paused,'Hidden from Today and the chart. Stars already earned are kept.')}</div>`;
-      return h+(t?copyBtn('tasks',t.id):'');
+      const cat=d.cat==='__new'?d.newCat:catById(d.cat),st=stampById(d.stamp);
+      const sum=[cat?cat.name:'No category',d.freq==='daily'?(d.perDay>1?d.perDay+' times a day':'once a day'):null,st?st.name.toLowerCase()+' stamp':'own stamp',d.created!==today()?'from '+niceDate(d.created):null,d.paused?'paused':null].filter(Boolean).join(', ');
+      let m=F.sel('cat','Category',d.cat,[...S.categories.map(k=>[k.id,k.emoji+' '+k.name]),...(d.newCat?[['__new',d.newCat.emoji+' '+d.newCat.name+' (new category)']]:[]),['','No category']]);
+      if(d.freq==='daily')m+=F.step('perDay','Times a day',d.perDay,1,5);
+      m+=F.stamps('stamp','Stamp',d.stamp,d.kids.length===1?(childById(d.kids[0])||{}).avatar:'👧');
+      m+=`<label class="f"><span>Counts from</span><input type="date" data-k="created" value="${d.created}" max="${today()}"><p class="hint">Days before this date are left blank on the chart.</p></label>`;
+      if(t)m+=`<div class="card" style="padding:4px 14px">${F.tog('paused','Paused',d.paused,'Hidden from Today and the chart. Stars already earned are kept.')}</div>`+copyBtn('tasks',t.id);
+      return h+F.more(sum,m);
     },
     save:d=>{
       if(!d.name.trim())return'Add a name for the task';
@@ -1170,29 +1439,32 @@ function editTask(id){
       if(!/^\d{4}-\d\d-\d\d$/.test(d.created)||d.created>today())d.created=today();
       d.name=d.name.trim();d.emoji=d.emoji.trim()||'⭐';
       if(d.cat==='__new'&&d.newCat){const k=Object.assign({id:uid()},d.newCat);S.categories.push(k);d.cat=k.id}
-      delete d.newCat;delete d.preset;
-      if(t)Object.assign(t,d);else{d.id=uid();S.tasks.push(d)}
+      delete d.newCat;delete d.preset;ui.lastCat=d.cat;
+      if(t)Object.assign(t,d);else{d.id=uid();S.tasks.push(d);ui.open.tasks=true}
     },
-    remove:()=>confirmSheet('Delete '+t.name+'?','Stars already earned from it are kept. To hide it for a while instead, turn on Paused.','Delete',()=>{S.tasks=S.tasks.filter(x=>x.id!==t.id);S=normalise(S);resyncBonuses();save();render()},true)});
+    remove:()=>confirmSheet('Delete '+t.name+'?','Stars already earned from it are kept. To hide it for a while instead, turn on Paused under More options.','Delete',()=>withUndo('Deleted '+t.name,()=>{S.tasks=S.tasks.filter(x=>x.id!==t.id);S=normalise(S);save();render()}),true)});
 }
 function editReward(id){
-  const r=rewardById(id),def=ui.setupKid||S.active;
-  const d=r?clone(r):{name:'',emoji:'🎁',type:'stars',cost:10,every:10,repeat:false,scope:'all',kids:def?[def]:[]};
+  const r=rewardById(id),fk=ui.tab==='setup'?setupFilter():S.active,def=fk||(S.children.length>1?'':S.active);
+  const d=r?clone(r):{name:'',emoji:'🎁',type:'stars',cost:10,every:nextLevel(def),repeat:false,scope:'all',kids:def?[def]:[]};
   d.kind=d.type==='stars'?(d.repeat?'everystars':'level'):d.type;
   openForm({title:r?'Edit reward':'Add a reward',d,del:!!r,
     body:d=>{
-      let h=F.text('name','What is the reward?',d.name,'Choose the movie',40)+F.emoji('emoji','Picture',d.emoji,REWARD_EMOJI);
-      h+=F.sel('kind','How is it earned?',d.kind,[['level','Star level: reach a number of stars'],['everystars','Every so many stars, again and again'],['count','Doing a task a number of times'],['streak','Days or weeks in a row'],['shop','Buying it with stars']]);
-      if(d.kind==='level')h+=F.num('every','Stars to reach',d.every,'Shown as a level on the star path. Stars are not spent.');
-      else if(d.kind==='everystars')h+=F.num('every','Every how many stars?',d.every,'Earned again each time this many more stars are collected. Stars are not spent.');
+      let h=F.text('name','What is the reward?',d.name,'Choose the movie',40)+F.kids(d);
+      h+=F.pick('kind','How is it earned?',d.kind,[['level','Star level','Reach a number of stars. Stars are kept.'],['everystars','Every so many stars','Earned again and again. Stars are kept.'],['count','Do a task a number of times','For example, reading 10 times.'],['streak','Days or weeks in a row','For example, 5 perfect days running.'],['shop','Bought with stars','Costs stars from the total to spend.']]);
+      if(d.kind==='level')h+=F.num('every','Stars to reach',d.every);
+      else if(d.kind==='everystars')h+=F.num('every','Every how many stars?',d.every);
       else if(d.kind==='count'){
         h+=F.sel('scope','Which tasks count?',validScope(S,d.scope,false)?d.scope:'all',[['all','Any task'],...S.categories.map(k=>['cat:'+k.id,'Any task in '+k.name]),...S.tasks.map(t=>['task:'+t.id,t.emoji+' '+t.name])]);
-        h+=F.num('every','How many times?',d.every)+`<div class="card" style="padding:4px 14px">${F.tog('repeat','Earn it again and again',d.repeat,'Off means it can be earned once.')}</div>`;
+        h+=F.num('every','How many times?',d.every);
       }else if(d.kind==='streak'){
         h+=F.sel('scope','What has to be done?',validScope(S,d.scope,true)?d.scope:'perfect',[['perfect','Every daily task (a perfect day)'],...S.tasks.filter(t=>t.freq==='daily'||t.freq==='weekly').map(t=>['task:'+t.id,t.emoji+' '+t.name+(t.freq==='weekly'?' (weeks)':'')])],'Days a task is not set for are skipped, so they never break the run.');
-        h+=F.num('every','How many in a row?',d.every)+`<div class="card" style="padding:4px 14px">${F.tog('repeat','Earn it again and again',d.repeat,'Off means it can be earned once.')}</div>`;
-      }else h+=F.num('cost','Price in stars',d.cost,'Buying it takes the stars away from the total to spend.');
-      return h+F.kids(d)+(r?copyBtn('rewards',r.id):'');
+        h+=F.num('every','How many in a row?',d.every);
+      }else h+=F.num('cost','Price in stars',d.cost);
+      h+=F.emoji('emoji','Picture',d.emoji,REWARD_EMOJI);
+      const rep=d.kind==='count'||d.kind==='streak';
+      const m=(rep?`<div class="card" style="padding:4px 14px">${F.tog('repeat','Earn it again and again',d.repeat,'Off means it can be earned once.')}</div>`:'')+(r?copyBtn('rewards',r.id):'');
+      return h+F.more(rep?(d.repeat?'Earned again and again':'Earned once'):'Copy to another child',m);
     },
     save:d=>{
       if(!d.name.trim())return'Add a name for the reward';
@@ -1201,17 +1473,17 @@ function editReward(id){
       if(d.kind==='level')o.repeat=false;if(d.kind==='everystars')o.repeat=true;
       if(o.type==='count'&&!validScope(S,o.scope,false))o.scope='all';
       if(o.type==='streak'&&!validScope(S,o.scope,true))o.scope='perfect';
-      if(r)Object.assign(r,o);else{o.id=uid();S.rewards.push(o)}
+      if(r)Object.assign(r,o);else{o.id=uid();S.rewards.push(o);ui.open.rewards=true}
     },
-    remove:()=>confirmSheet('Delete '+r.name+'?','Rewards already collected stay on the shelf.','Delete',()=>{S.rewards=S.rewards.filter(x=>x.id!==r.id);for(const c of S.children){if(S.goal[c.id]===r.id)delete S.goal[c.id]}save();render()},true)});
+    remove:()=>confirmSheet('Delete '+r.name+'?','Rewards already ticked off stay on the shelf.','Delete',()=>withUndo('Deleted '+r.name,()=>{S.rewards=S.rewards.filter(x=>x.id!==r.id);for(const c of S.children){if(S.goal[c.id]===r.id)delete S.goal[c.id]}save();render()}),true)});
 }
 /* copy a reward or task onto another child's chart as a separate item */
-const copyBtn=(kind,id)=>S.children.length<2?'':`<div class="f" style="margin-top:14px"><button class="btn ghost wide" data-act="copyTo" data-k="${kind}" data-id="${id}">Copy to another child</button><p class="hint">Makes a separate copy on that child's chart, which can then be changed on its own. Copies the saved version.</p></div>`;
+const copyBtn=(kind,id)=>S.children.length<2?'':`<div class="f" style="margin-top:14px"><button class="btn ghost wide" data-act="copyTo" data-k="${kind}" data-id="${id}">Copy to another child</button><p class="hint">Makes a separate copy on that child's chart, which can then be changed on its own.</p></div>`;
 function copySheet(kind,id){
   const x=S[kind].find(e=>e.id===id);if(!x)return;
-  sheet({title:'Copy to which child?',body:`<p class="msg">${esc(x.emoji)} ${esc(x.name)}</p><div class="card">${S.children.map(c=>{
+  sheet({title:'Copy to which child?',body:`<p class="msg">${esc(x.emoji)} ${esc(x.name)}</p><div class="card" style="padding:6px 14px">${S.children.map(c=>{
     const has=S[kind].some(y=>forChild(y,c.id)&&y.name.toLowerCase()===x.name.toLowerCase());
-    return`<button class="lrow" data-act="copyDo" data-k="${kind}" data-id="${id}" data-child="${c.id}">${av(c,'width:38px;height:38px')}<span class="tx"><b>${esc(c.name)}</b><span class="sub">${has?'Already has one with this name':'Add a copy'}</span></span>${I.right.replace('<svg','<svg class="chev"')}</button>`}).join('')}</div>`});
+    return`<button class="lrow" data-act="copyDo" data-k="${kind}" data-id="${id}" data-child="${c.id}">${av(c,'width:38px;height:38px')}<span class="tx"><b>${esc(c.name)}</b><span class="sub">${has?'Already has one with this name':'Add a copy'}</span></span>${chev}</button>`}).join('')}</div>`});
 }
 function copyItem(kind,id,child){
   const x=S[kind].find(e=>e.id===id),c=childById(child);if(!x||!c)return;
@@ -1230,32 +1502,35 @@ function copyItem(kind,id,child){
 function bonusForm(){
   const c=kid();
   openForm({title:'Give or take off stars',d:{n:1,reason:''},
-    body:d=>`<p class="msg" style="display:flex;align-items:center;gap:8px">For ${avMini(c)} ${esc(c.name)}</p>`+F.step('n','Stars',d.n>0?'+'+d.n:d.n,-20,20,'Go below zero to take stars off.')+F.text('reason','What for? (optional)',d.reason,'Helped a friend',60),
+    body:d=>`<p class="msg" style="display:flex;align-items:center;gap:8px">For ${avMini(c)} ${esc(c.name)}</p><div class="f"><div class="chips">${[1,3,5].map(n=>`<button class="chip ${d.n===n?'on':''}" data-act="fSet" data-k="n" data-v="${n}" data-json="1">+${n}</button>`).join('')}</div></div>`+F.step('n','Stars',d.n>0?'+'+d.n:d.n,-20,20,'Go below zero to take stars off.')+F.text('reason','What for? (optional)',d.reason,'Helped a friend',60),
     save:d=>{
       if(!d.n)return'Choose how many stars';
       const n=d.n<0?-Math.min(-d.n,Math.max(0,totals(c.id).balance)):d.n;
       if(!n)return c.name+' has no stars to take off';
       S.adj.push({id:uid(),c:c.id,d:today(),ts:Date.now(),s:n,reason:d.reason.trim()});
-      form.after=()=>{const news=newlyReached(c.id);save();render();if(n>0){snd('tick');rain(30)}if(news.length)setTimeout(()=>celebrate(news,c.id),400)};
+      form.after=()=>{const news=newlyReached(c.id);save();render();toast((n>0?'+':'−')+plural(Math.abs(n),'star')+' for '+c.name);if(n>0){snd('tick');rain(30)}if(news.length)setTimeout(()=>celebrate(news,c.id),400)};
     }});
 }
 function histSheet(key){
   const[kind,id]=key.split(':'),arr=S[kind],x=arr&&arr.find(e=>e.id===id);if(!x)return;
   const name=kind==='log'?x.n:kind==='adj'?(x.reason||'Bonus stars'):x.name;
-  confirmSheet(name,`${niceDate(x.d)}<small>Removing this entry also undoes its stars${kind==='red'&&x.kind==='shop'?', so the stars spent come back':''}.</small>`,'Remove entry',()=>parent(()=>{
-    arr.splice(arr.indexOf(x),1);if(kind==='log')resyncBonuses();save();newlyReached(x.c,true);save();render();
-  },!!S.settings.pin),true);
+  confirmSheet(name,`${niceDate(x.d)}<small>Removing this entry also undoes its stars${kind==='red'&&x.kind==='shop'?', so the stars spent come back':''}.</small>`,'Remove entry',()=>parent(()=>withUndo('Entry removed',()=>{
+    arr.splice(arr.indexOf(x),1);
+    if(kind==='log'&&x.t!==PERFECT){reindex();syncBonus(x.c,x.d)}
+    save();newlyReached(x.c,true);save();render();
+  })),true);
 }
 function option(k){
   const s=S.settings;
-  if(k==='bonus-'||k==='bonus+'){s.perfectBonus=clamp(s.perfectBonus+(k==='bonus+'?1:-1),0,10);resyncBonuses()}
+  if(k==='bonus-'||k==='bonus+')s.perfectBonus=clamp(s.perfectBonus+(k==='bonus+'?1:-1),0,10);
   else if(k==='sound'){s.sound=!s.sound;if(s.sound)snd('tick')}
   else if(k==='confetti')s.confetti=!s.confetti;
+  else if(k==='turn')s.turn=!s.turn;
   else if(k==='week')s.weekStart=s.weekStart===1?0:1;
   else if(k==='pinTick')s.pinTick=!s.pinTick;
   else if(k==='pin'){
     if(!s.pin)return setPin();
-    return confirmSheet('Remove the PIN?','Anyone using the app will be able to change the setup and rewards.','Remove PIN',()=>{s.pin='';s.pinTick=false;save();render()},true);
+    return confirmSheet('Remove the PIN?','The grown-up controls will open with a one-second hold instead.','Remove PIN',()=>{s.pin='';s.pinTick=false;save();render()},true);
   }
   save();syncSeenAll();save();render();
 }
@@ -1264,11 +1539,12 @@ function option(k){
 const wel={name:'',avatar:AVATARS[0],sample:true};
 function welcomeHTML(){
   return`<div class="welcome"><img class="logo" src="${ICON}" alt=""><h1>Star Chart</h1><p>Stamp off daily and weekly tasks, collect stars and work up to rewards.</p>
-  <label class="f"><span>Who is it for?</span><input type="text" id="w-name" value="${esc(wel.name)}" placeholder="Child's name" maxlength="20" autocomplete="off" autocapitalize="words"></label>
+  <label class="f"><span>Who is it for?</span><input type="text" id="w-name" value="${esc(wel.name)}" placeholder="Child's name" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
   <div class="f"><span>Pick a picture</span><div class="emo">${AVATARS.map(a=>`<button class="${a===wel.avatar?'on':''}" data-act="wAv" data-id="${a}">${a}</button>`).join('')}</div></div>
   <button class="togrow" data-act="wSample"><span class="tx"><b>Start with example tasks and rewards</b><small>Easy to change or delete later. More children can be added in Setup.</small></span><span class="tog ${wel.sample?'on':''}"></span></button>
   <div class="grow"></div><button class="btn gold wide" data-act="wStart" style="min-height:54px;font-size:18px">Start</button>
-  <p style="font-size:13px;margin:14px 0 0;text-align:center">Everything stays on this device. v${VERSION}</p></div>`;
+  <button class="linkbtn" data-act="importPick" style="color:#fff;margin-top:14px">I have a backup file to import</button>
+  <p style="font-size:13px;margin:10px 0 0;text-align:center">Everything stays on this device. v${VERSION}</p></div>`;
 }
 function welcomeStart(){
   const name=($('#w-name').value||'').trim();
@@ -1311,7 +1587,7 @@ function buildTables(){
   for(const r of S.red)H.push([r.ts,[r.id,r.d,tm(r.ts),(childById(r.c)||{}).name||'',r.kind==='shop'?'Bought':'Collected',r.name,r.kind==='shop'?-r.cost:0,'',yn(r.kind==='auto'||r.given),r.rid||'','','']]);
   H.sort((a,b)=>a[1][1]<b[1][1]?-1:a[1][1]>b[1][1]?1:a[0]-b[0]);
   T.History=[['ID','Date','Time','Child','Type','Item','Stars','Note','Given','Ref ID','Stamp','Turn'],...H.map(x=>x[1])];
-  T.Options=[['Option','Value'],['Perfect day bonus',S.settings.perfectBonus],['Week starts on',S.settings.weekStart===1?'Monday':'Sunday'],['Sounds',yn(S.settings.sound)],['Confetti',yn(S.settings.confetti)]];
+  T.Options=[['Option','Value'],['Perfect day bonus',S.settings.perfectBonus],['Week starts on',S.settings.weekStart===1?'Monday':'Sunday'],['Sounds',yn(S.settings.sound)],['Confetti',yn(S.settings.confetti)],['Turn stamps',yn(S.settings.turn)]];
   return T;
 }
 
@@ -1536,6 +1812,7 @@ function applyTables(T){
       else if(k.includes('week'))N.settings.weekStart=low(v).startsWith('sun')?0:1;
       else if(k.includes('sound'))N.settings.sound=yes(v);
       else if(k.includes('confetti'))N.settings.confetti=yes(v);
+      else if(k.includes('turn'))N.settings.turn=yes(v);
     }
   }
   /* drop anything that now points at a child who is gone */
@@ -1560,27 +1837,25 @@ function deliver(blob,name){
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   try{
     const f=new File([blob],name,{type:blob.type});
-    if(ios&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}
+    if(ios&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return false}
   }catch(e){}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
-}
-function exportMenu(){
-  const row=(id,t,s)=>`<button class="lrow" data-act="export" data-id="${id}"><span class="tx"><b>${t}</b><span class="sub">${s}</span></span>${I.right.replace('<svg','<svg class="chev"')}</button>`;
-  sheet({title:'Export',body:`<div class="card">${row('json','Backup file','Everything in one file. Best for moving to a new phone.')}${row('xlsx','Excel workbook','Children, categories, tasks, rewards, history and options, one sheet each.')}</div>
-  <div class="sec">CSV, one list at a time</div><div class="card">${row('csv:Tasks','Tasks','')}${row('csv:Rewards','Rewards','')}${row('csv:History','History','Every stamp, bonus and reward')}${row('csv:Children','Children','')}${row('csv:Categories','Categories','')}</div>
-  <p class="note">These files hold your children's names and what they have done. Keep them somewhere private.</p>`});
+  return true;
 }
 function doExport(kind){
   const stampD=today();
-  if(kind==='json')deliver(new Blob([JSON.stringify({app:'Star Chart',version:VERSION,exported:new Date().toISOString(),data:S},null,1)],{type:'application/json'}),`Star Chart backup ${stampD}.json`);
-  else if(kind==='xlsx')deliver(toXLSX(buildTables()),`Star Chart ${stampD}.xlsx`);
-  else{const n=kind.slice(4);deliver(new Blob([toCSV(buildTables()[n])],{type:'text/csv'}),`Star Chart ${n.toLowerCase()} ${stampD}.csv`)}
-  closeSheet();toast('Export ready');
+  let saved;
+  /* the PIN stays out of backup files, so a backup can rescue a forgotten PIN */
+  if(kind==='json'){const data=clone(S);data.settings.pin='';data.settings.pinTick=false;saved=deliver(new Blob([JSON.stringify({app:'Star Chart',version:VERSION,exported:new Date().toISOString(),data},null,1)],{type:'application/json'}),`Star Chart backup ${stampD}.json`)}
+  else if(kind==='xlsx')saved=deliver(toXLSX(buildTables()),`Star Chart ${stampD}.xlsx`);
+  else{const n=kind.slice(4);saved=deliver(new Blob([toCSV(buildTables()[n])],{type:'text/csv'}),`Star Chart ${n.toLowerCase()} ${stampD}.csv`)}
+  if(saved)toast('Saved to your downloads');
 }
-async function importFile(file){
+async function importFile(file,recover){
   try{
     const name=file.name.toLowerCase();let res,what;
+    if(recover&&!name.endsWith('.json'))throw new Error('Choose a Star Chart backup file. Its name ends in .json.');
     if(name.endsWith('.json')){
       const o=JSON.parse(await file.text()),d=o&&o.data?o.data:o;
       if(!d||!Array.isArray(d.children)||!d.children.length)throw new Error('This is not a Star Chart backup file.');
@@ -1598,9 +1873,9 @@ async function importFile(file){
     }else throw new Error('Choose a .json backup, an .xlsx workbook or a .csv file.');
     const w=res.warn.length?`<small>${res.warn.slice(0,6).map(esc).join('<br>')}${res.warn.length>6?'<br>and '+(res.warn.length-6)+' more':''}</small>`:'';
     confirmSheet('Import this file?',`It holds ${esc(res.cnt.join(', '))}.<small>This replaces ${esc(what)}. Export a backup first to be able to go back.</small>${w}`,'Import',()=>{
-      const keepPin=S.settings.pin,keepTick=S.settings.pinTick;
-      S=res.state;if(!name.endsWith('.json')){S.settings.pin=keepPin;S.settings.pinTick=keepTick}
-      resyncBonuses();syncSeenAll();save();ui.setupKid='';ui.date=today();render();toast('Imported');
+      const keepPin=recover?'':S.settings.pin,keepTick=recover?false:S.settings.pinTick;
+      S=res.state;S.settings.pin=keepPin;S.settings.pinTick=keepTick;
+      reindex();syncSeenAll();save();ui.setupKid='';ui.setupPage='';ui.date=today();if(recover){unlock();closeSheet()}render();toast(recover?'Imported. The PIN has been cleared.':'Imported');
     });
   }catch(e){confirmSheet('That file could not be imported',esc(e.message||String(e)),'OK',()=>{})}
 }
@@ -1661,25 +1936,30 @@ function snd(k){
 let press=null,place=null,lastTouch=0;
 function pressStart(tid,x,y){
   pressCancel();
+  if(!S.settings.turn||ui.tab!=='today')return;
   const t=taskById(tid);if(!t||!status(t,kid().id,ui.date).can)return;
-  press={tid,x,y,timer:setTimeout(()=>openPlacer(tid,x,y),380)};
+  press={tid,x,y,timer:setTimeout(()=>openPlacer(tid,x,y),550)};
 }
 function pressCancel(){if(press){clearTimeout(press.timer);press=null}}
 function openPlacer(tid,x,y){
   press=null;const t=taskById(tid);if(!t)return;
   const el=document.createElement('div');el.className='placer';
-  el.innerHTML=`<div class="dial"><div class="big">${stamp(stampFor(t,kid().id))}</div></div><p><b>${esc(t.name)}</b>Twist with two fingers to turn the stamp, or slide one finger around it. Let go to stamp.</p>`;
+  el.innerHTML=`<div class="dial"><svg class="twist" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 38A44 44 0 0 1 38 8"/><path d="M38 8l-9 1 4 7z" class="hd"/><path d="M92 62A44 44 0 0 1 62 92"/><path d="M62 92l9-1-4-7z" class="hd"/></svg><div class="big">${stamp(stampFor(t,kid().id))}</div></div><p><b>${esc(t.name)}</b>Twist, then let go</p><div class="cancel" aria-label="Drag here to cancel">${I.x}</div>`;
   document.body.appendChild(el);
-  const r=$('.big',el).getBoundingClientRect();
-  place={tid,rot:0,last:null,x0:x,y0:y,armed:false,lock1:false,turned:false,cx:r.left+r.width/2,cy:r.top+r.height/2,el};
+  const r=$('.big',el).getBoundingClientRect(),cr=$('.cancel',el).getBoundingClientRect();
+  place={tid,rot:0,last:null,x0:x,y0:y,armed:false,lock1:false,turned:false,cx:r.left+r.width/2,cy:r.top+r.height/2,el,pt:null,zx:cr.left+cr.width/2,zy:cr.top+cr.height/2,over:false};
   ui.swallow=Date.now()+900;
   try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}
 }
 function placerPoints(pts){
   if(!place)return;
+  /* one finger resting on the cross cancels when it lifts */
+  if(pts.length===1){place.pt=pts[0];place.over=Math.hypot(pts[0].x-place.zx,pts[0].y-place.zy)<48}
+  else if(pts.length>1){place.pt=null;place.over=false}
+  $('.cancel',place.el).classList.toggle('hot',place.over);
   let m=null;
   if(pts.length>=2)m={n:2,a:Math.atan2(pts[1].y-pts[0].y,pts[1].x-pts[0].x)*57.29578};
-  else if(pts.length===1&&!place.lock1){
+  else if(pts.length===1&&!place.lock1&&!place.over){
     const p=pts[0];
     if(!place.armed&&Math.hypot(p.x-place.x0,p.y-place.y0)>14)place.armed=true;
     if(place.armed&&Math.hypot(p.x-place.cx,p.y-place.cy)>24)m={n:1,a:Math.atan2(p.y-place.cy,p.x-place.cx)*57.29578};
@@ -1696,7 +1976,7 @@ function placerPoints(pts){
 function placerDone(cancel){
   if(!place)return;
   const p=place;place=null;ui.swallow=Date.now()+500;
-  if(cancel){p.el.remove();return}
+  if(cancel||p.over){p.el.remove();return}
   let rot=p.turned?((Math.round(p.rot)%360)+540)%360-180:null;
   p.el.classList.add('go');
   setTimeout(()=>{p.el.remove();doTick(p.tid,ui.date,rot)},170);
@@ -1720,70 +2000,107 @@ document.addEventListener('touchend',e=>{
 },{passive:false});
 document.addEventListener('touchcancel',()=>{pressCancel();placerDone(true)});
 ['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
-document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.task,.placer'))e.preventDefault()});
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.task,.placer,.holdbtn'))e.preventDefault()});
 /* mouse, for computers */
 let mouseDown=false;
 document.addEventListener('mousedown',e=>{if(e.button!==0||Date.now()-lastTouch<1200)return;const el=e.target.closest('.task');if(el){mouseDown=true;pressStart(el.dataset.id,e.clientX,e.clientY)}});
 document.addEventListener('mousemove',e=>{if(place&&mouseDown)placerPoints([{x:e.clientX,y:e.clientY}]);else if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10)pressCancel()});
 document.addEventListener('mouseup',()=>{if(!mouseDown)return;mouseDown=false;if(place)placerDone(false);else pressCancel()});
+/* the one-second hold that opens the grown-up controls */
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#hold'))holdStart()});
+['pointerup','pointercancel','pointerleave'].forEach(n=>document.addEventListener(n,()=>{holdEnd();if(ui.eatClick)setTimeout(()=>{ui.eatClick=false},400)},true));
 
 /* ---------- taps ---------- */
+function goSetup(page){ui.tab='setup';ui.setupPage=page||'';ui.setupKid=S.children.length>1?S.active:'';ui.date=today();ui.dayNav=false;ui.chartEdit=false;clearToast();render();window.scrollTo(0,0)}
+const touched=()=>{if(form)form.dirty=true};
 document.addEventListener('click',e=>{
   if(place)return;
+  if(ui.eatClick){e.preventDefault();return}
   const el=e.target.closest('[data-act]');
-  if(!el){if(e.target.id==='sheet')closeSheet();return}
+  if(!el){
+    if(e.target.id==='confirm')closeConfirm();
+    else if(e.target.id==='sheet'){if(form&&form.dirty)toast('Save or cancel first');else closeSheet()}
+    return;
+  }
   if(el.disabled)return;
   const a=el.dataset.act,id=el.dataset.id,c=kid()&&kid().id;
   switch(a){
-    case'tab':ui.tab=id;clearTimeout(toastT);$('#toast').innerHTML='';toastFn=null;render();window.scrollTo(0,0);break;
-    case'kid':if(S.active!==id){S.active=id;ui.bar=-1;save();render()}break;
-    case'day':ui.date=id==='0'?today():addDays(ui.date,+id);if(ui.date>today())ui.date=today();render();break;
+    case'tab':
+      if(id==='setup'){if(isGrown())goSetup();else parent(()=>goSetup());break}
+      /* every visit starts on today, so a child never lands on a past day by accident */
+      ui.tab=id;ui.date=today();ui.dayNav=false;ui.chartEdit=false;clearToast();render();window.scrollTo(0,0);break;
+    case'goSetup':parent(()=>goSetup());break;
+    case'kid':if(S.active!==id){S.active=id;ui.bar=-1;ui.chartEdit=false;save();render()}break;
+    case'dayNav':ui.dayNav=true;render();break;
+    case'day':ui.date=id==='0'?today():addDays(ui.date,+id);if(ui.date>=today()){ui.date=today();if(id==='0')ui.dayNav=false}render();break;
+    case'tipOk':S.settings.tipToday=true;save();render();break;
     case'tick':if(Date.now()<ui.swallow)break;pressCancel();doTick(id,ui.date);break;
     case'cell':doTick(id,el.dataset.d,null,el.dataset.key);break;
+    case'chartEdit':parent(()=>{ui.chartEdit=true;render()});break;
+    case'chartDone':ui.chartEdit=false;render();break;
     case'week':ui.week=addDays(ui.week,7*id);ui.bar=-1;render();break;
     case'bar':ui.bar=+id;render();break;
     case'more':ui.histN+=40;render();break;
+    case'fold':ui.open[id]=!ui.open[id];render();break;
     case'hist':histSheet(id);break;
     case'give':giveReward(id);break;
     case'given':markGiven(id);break;
     case'buy':buyReward(id);break;
     case'rw':rewardSheet(id);break;
     case'goal':if(S.goal[c]===id)delete S.goal[c];else S.goal[c]=id;save();closeSheet();render();toast(S.goal[c]?'Showing on Today as the goal':'Goal cleared');break;
-    case'bonus':parent(bonusForm,!!S.settings.pin);break;
-    case'unlock':parent(render,true);break;
-    case'lock':ui.unlocked=0;render();break;
+    case'bonus':parent(bonusForm);break;
+    case'unlock':parent(()=>goSetup());break;
+    case'lockTog':
+      if(isGrown()){ui.unlocked=0;ui.chartEdit=false;if(ui.tab==='setup')ui.tab='today';render();toast('Grown-up controls locked')}
+      else parent(()=>{render();toast('Grown-up controls open for 5 minutes')});
+      break;
     case'setupKid':ui.setupKid=id;render();break;
-    case'editChild':editChild(id);break;
-    case'editCat':editCat(id);break;
-    case'editTask':editTask(id);break;
-    case'editReward':closeSheet();parent(()=>editReward(id),!!S.settings.pin);break;
+    case'setupPage':ui.setupPage=id;render();window.scrollTo(0,0);break;
+    case'editChild':parent(()=>editChild(id));break;
+    case'editCat':parent(()=>editCat(id));break;
+    case'editTask':parent(()=>editTask(id));break;
+    case'editReward':closeSheet();parent(()=>editReward(id));break;
+    case'presetPick':parent(()=>presetPick(id));break;
+    case'pickTog':if(pick){if(pick.set.has(id))pick.set.delete(id);else pick.set.add(id);drawPick()}break;
+    case'pickAdd':pickAdd();break;
+    case'copyAll':copyAll(id,el.dataset.child);break;
     case'catUp':case'catDown':{const i=S.categories.findIndex(k=>k.id===id),j=i+(a==='catUp'?-1:1);if(i>=0&&j>=0&&j<S.categories.length){[S.categories[i],S.categories[j]]=[S.categories[j],S.categories[i]];save();render()}break}
     case'opt':option(id);break;
     case'photoPick':$('#photo-pick').value='';$('#photo-pick').click();break;
     case'photoCam':$('#photo-cam').value='';$('#photo-cam').click();break;
-    case'photoClear':if(form){form.d.photo='';drawForm()}break;
+    case'photoClear':if(form){form.d.photo='';touched();drawForm()}break;
     case'childReset':resetChild(id);break;
-    case'copyTo':copySheet(el.dataset.k,id);break;
+    case'copyTo':if(form&&form.dirty){toast('Save your changes first, then copy');break}copySheet(el.dataset.k,id);break;
     case'copyDo':copyItem(el.dataset.k,id,el.dataset.child);break;
-    case'exportMenu':exportMenu();break;
     case'export':doExport(id);break;
-    case'importPick':$('#file').value='';$('#file').click();break;
-    case'clearHist':confirmSheet('Clear stars and history?','Every stamp, star and collected reward is removed for all children. Children, tasks and rewards stay as they are.','Clear',()=>{S.log=[];S.adj=[];S.red=[];S.seen={};save();render();toast('Cleared')},true);break;
-    case'eraseAll':confirmSheet('Erase everything?','This removes all children, tasks, rewards and history from this device. Export a backup first if there is anything worth keeping.','Erase',()=>{try{localStorage.removeItem(KEY)}catch(x){}S=blank();reindex();ui.tab='today';ui.unlocked=0;render();window.scrollTo(0,0)},true);break;
-    case'close':closeSheet();break;
-    case'ok':{const fn=sheetState&&sheetState.ok;closeSheet();if(fn)fn();break}
+    case'importPick':ui.recover=false;$('#file').value='';$('#file').click();break;
+    case'forgotPin':forgotPin();break;
+    case'recoverPick':ui.recover=true;$('#file').value='';$('#file').click();break;
+    case'clearHist':confirmSheet('Clear stars and history?','Every stamp, star and ticked-off reward is removed for all children. Children, tasks and rewards stay as they are.','Clear',()=>withUndo('Stars and history cleared',()=>{S.log=[];S.adj=[];S.red=[];S.seen={};save();render()}),true);break;
+    case'eraseAll':confirmSheet('Erase everything?','This removes all children, tasks, rewards and history from this device. Export a backup first if there is anything worth keeping.','Erase',()=>{try{localStorage.removeItem(KEY)}catch(x){}S=blank();reindex();ui.tab='today';ui.unlocked=0;ui.setupPage='';render();window.scrollTo(0,0)},true);break;
+    case'close':if($('#confirm'))closeConfirm();else closeSheet();break;
+    case'ok':{const fn=confirmState&&confirmState.fn;closeSheet();if(fn)fn();break}
     case'pin':pinKey(id);break;
-    case'fSet':{if(!form)break;const v=el.dataset.v;form.d[el.dataset.k]=el.dataset.json?JSON.parse(v):el.dataset.bool?v==='1':v;drawForm();break}
-    case'fTog':{if(!form)break;const k=el.dataset.k,v=el.dataset.num?+el.dataset.v:el.dataset.v,arr=form.d[k],i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else arr.push(v);drawForm();break}
-    case'fStep':{if(!form)break;const k=el.dataset.k;form.d[k]=clamp((+form.d[k]||0)+(+el.dataset.d),+el.dataset.min,+el.dataset.max);drawForm();break}
+    case'fSet':{if(!form)break;const v=el.dataset.v;form.d[el.dataset.k]=el.dataset.json?JSON.parse(v):el.dataset.bool?v==='1':v;touched();drawForm();break}
+    case'fTog':{if(!form)break;const k=el.dataset.k,v=el.dataset.num?+el.dataset.v:el.dataset.v,arr=form.d[k],i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else arr.push(v);touched();drawForm();break}
+    case'fStep':{if(!form)break;const k=el.dataset.k;form.d[k]=clamp((+form.d[k]||0)+(+el.dataset.d),+el.dataset.min,+el.dataset.max);touched();drawForm();break}
+    case'fMore':if(form){form.open=!form.open;drawForm()}break;
+    case'fX':if(form){form.x[el.dataset.k]=!form.x[el.dataset.k];drawForm()}break;
     case'formSave':{
-      if(!form)break;const err=form.save(form.d);if(err){toast(err);break}
+      if(!form)break;const err=form.save(form.d);
+      if(err){
+        toast(err);
+        /* bring the field that needs attention into view */
+        if(/name/i.test(err)){const f=$('#sheet input[data-k="name"]');if(f){f.classList.add('bad');f.scrollIntoView({block:'center'});f.focus()}}
+        break;
+      }
       const after=form.after;
-      if(after){save();closeSheet();after()}else{resyncBonuses();syncSeenAll();save();closeSheet();render()}
+      if(after){save();closeSheet();after()}else{syncSeenAll();save();closeSheet();render();toast('Saved')}
       break}
     case'formDel':if(form&&form.remove)form.remove();break;
     case'celeOk':{const x=$('.cele');if(x)x.remove();if(celeQ.length)nextCele();else render();break}
-    case'toastAct':{const fn=toastFn;$('#toast').innerHTML='';toastFn=null;if(fn)fn();break}
+    case'celeSee':{const x=$('.cele');if(x)x.remove();celeQ=[];ui.tab='rewards';ui.date=today();ui.dayNav=false;render();window.scrollTo(0,0);break}
+    case'toastAct':{const fn=toastFn;clearToast();if(fn)fn();break}
     case'wAv':wel.name=$('#w-name').value;wel.avatar=id;render();break;
     case'wSample':wel.name=$('#w-name').value;wel.sample=!wel.sample;render();break;
     case'wStart':welcomeStart();break;
@@ -1791,21 +2108,36 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
   const k=e.target.dataset&&e.target.dataset.k;if(!form||!k)return;
-  form.d[k]=e.target.dataset.num?(parseInt(e.target.value,10)||0):e.target.value;
+  form.d[k]=e.target.dataset.num?(parseInt(e.target.value,10)||0):e.target.value;touched();
+  e.target.classList.remove('bad');
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='photo-pick'||e.target.id==='photo-cam'){
     const f=e.target.files&&e.target.files[0];
-    if(f&&form)loadPhoto(f).then(u=>{if(form){form.d.photo=u;drawForm()}}).catch(()=>toast('That picture could not be opened. Try a different one.'));
+    if(f&&form)loadPhoto(f).then(u=>{if(form){form.d.photo=u;touched();drawForm()}}).catch(()=>toast('That picture could not be opened. Try a different one.'));
     return;
   }
-  if(e.target.id==='file'){const f=e.target.files&&e.target.files[0];if(f)importFile(f);return}
-  if(form&&e.target.tagName==='SELECT'&&e.target.dataset.k){const k=e.target.dataset.k;form.d[k]=e.target.value;if(form.change)form.change(k,form.d);drawForm()}
+  if(e.target.id==='file'){const f=e.target.files&&e.target.files[0],rec=!!ui.recover;ui.recover=false;if(f)importFile(f,rec);return}
+  if(form&&e.target.tagName==='SELECT'&&e.target.dataset.k){const k=e.target.dataset.k;form.d[k]=e.target.value;touched();if(form.change)form.change(k,form.d);drawForm()}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(place)placerDone(true);else closeSheet()}});
+/* typing a number replaces what is there, instead of adding digits to it */
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input[data-num]'))setTimeout(()=>{try{e.target.select()}catch(x){}},0)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(place)placerDone(true);else if($('#confirm'))closeConfirm();else if(!(form&&form.dirty))closeSheet()}
+  if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='file')e.target.blur();
+});
+/* keep sheets, and their Save button, above the on-screen keyboard */
+if(window.visualViewport){
+  const kb=()=>{const v=window.visualViewport;document.documentElement.style.setProperty('--kb',Math.max(0,Math.round(window.innerHeight-v.height-v.offsetTop))+'px')};
+  window.visualViewport.addEventListener('resize',kb);window.visualViewport.addEventListener('scroll',kb);
+}
+/* coming back after more than a minute away locks the grown-up controls and returns to today */
+let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){ui.unlocked=0;return}
-  if(!$('#sheet')&&!$('.cele')&&!place&&S.children.length)render();
+  if(document.hidden){hiddenAt=Date.now();return}
+  const away=hiddenAt&&Date.now()-hiddenAt>60e3;hiddenAt=0;
+  if(away)ui.unlocked=0;
+  if(!$('#sheet')&&!$('#confirm')&&!$('.cele')&&!place&&S.children.length){if(away){ui.date=today();ui.dayNav=false;if(ui.tab==='setup')ui.tab='today'}render()}
 });
 window.addEventListener('resize',()=>{if(FX.ctx)fxSize()});
 let lastDay=today();
