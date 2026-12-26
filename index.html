@@ -24,6 +24,8 @@
     var phone=/iPhone|iPod/.test(ua)||(/Android/.test(ua)&&/Mobile/.test(ua));
     var pad=/iPad/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||/Android/.test(ua);
     if(w<700)return'phone';
+    /* a phone on its side is wide but still a phone, even when Safari is asking for the desktop site */
+    if(w<1000&&Math.min(screen.width,screen.height)<=500&&window.matchMedia&&matchMedia('(pointer:coarse)').matches)return'phone';
     if(force!=='auto')return force;
     if(phone)return'phone';
     if(pad||(window.matchMedia&&matchMedia('(pointer:coarse)').matches))return'tablet';
@@ -33,6 +35,8 @@
     var l=detectLayout(),changed=de.getAttribute('data-layout')!==l;
     de.setAttribute('data-layout',l);
     if(l==='phone')de.removeAttribute('data-wide');else de.setAttribute('data-wide','');
+    var h=window.innerHeight,iw=window.innerWidth;
+    if(l==='phone'&&iw>=560&&iw>h&&h<=500)de.setAttribute('data-land','');else de.removeAttribute('data-land');
     return changed;
   };
   window.applyTheme=function(){
@@ -708,11 +712,6 @@ html[data-layout=phone] .pad button{height:clamp(58px,15.2vw,66px)}
   html[data-layout=phone] .cele .badge{width:184px;height:184px;margin-bottom:16px}
   html[data-layout=phone] .cele .badge svg{inset:27px;width:130px;height:130px}
 }
-/* a phone on its side has no room for the chart: ask for it to be turned upright */
-@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
-  html[data-layout=phone] body::after{content:"Turn the phone upright to use Star Chart";position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(120% 140% at 20% 0,var(--navy1),var(--navy2));color:#fff;font-size:22px;font-weight:800}
-}
-
 /* ================= wide screens: iPad and desktop =================
    <html data-layout="tablet|desktop" data-wide> is set by the script in the head. */
 html[data-layout=tablet]{--rail:88px;--pad:24px;--maxw:1240px;--side:264px;--dock:440px;--hh:76px;--dt:0px}
@@ -886,6 +885,90 @@ html[data-layout=desktop] .tab-chart .grid th:not(:first-child){width:9.5%}
   html[data-wide] .welcome .f{margin-bottom:10px}
 }
 
+/* ================= iPhone on its side =================
+   Height is scarce, so nothing sits above or below the page: tabs down the left edge, the child, stars and goal
+   in a panel beside them, and the full height of the screen for the page itself. */
+.lnav{display:none}
+.w-a,.w-b{display:contents}
+html[data-land]{--railw:66px;--panel:212px;--lx:calc(var(--sal) + var(--railw) + var(--panel))}
+html[data-land] #app{max-width:none;margin:0;padding:0 0 0 var(--lx)}
+html[data-land] body.is-welcome #app{padding:0}
+html[data-land] main{padding:14px calc(16px + var(--sar)) calc(16px + var(--sab)) 16px;max-width:760px;margin:0 auto;width:100%}
+html[data-land] .tabs{right:auto;top:0;bottom:0;width:calc(var(--railw) + var(--sal));padding:6px 0 calc(6px + var(--sab)) var(--sal);border-top:0;border-right:var(--hair) solid var(--line);background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-land] .tabs-in{flex-direction:column;height:100%;max-width:none}
+html[data-land] .tab{justify-content:center;padding:0;min-height:0}
+html[data-land] .tab .dot{top:calc(50% - 27px)}
+html[data-land] .top{position:fixed;left:calc(var(--sal) + var(--railw));top:0;bottom:0;width:var(--panel);border-radius:0;padding:calc(10px + var(--sat)) 12px calc(12px + var(--sab));overflow-y:auto;scrollbar-width:none}
+html[data-land] .top::-webkit-scrollbar{display:none}
+html[data-land] .top-main{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:12px;margin-top:10px}
+html[data-land] .top-main .bal,html[data-land] .top-main .goal{flex:none}
+html[data-land] .top-main .bal b{font-size:42px}
+html[data-land] .top-main .bal .st{width:38px;height:38px}
+html[data-land] .goal .ring{width:52px;height:52px;font-size:22px}
+html[data-land] .top h1{font-size:21px;line-height:1.1}
+html[data-land] .top [data-act=setupPage].iconbtn{display:none}
+html[data-land] .lnav{display:flex;flex-direction:column;margin:4px -4px 0}
+.lnav button{min-height:44px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:700;color:#C9D2F2}
+.lnav .on{background:rgba(255,255,255,.16);color:#fff}
+html[data-land] .more-sec{display:none}
+html[data-land] .setup-kids{top:0}
+html[data-land] .datebar.solo{margin-top:-4px}
+html[data-land] .sec{margin-top:16px}
+html[data-land] .grp-t .task{min-height:70px;padding-top:7px;padding-bottom:7px}
+html[data-land] .task .tx b{font-size:17px}
+html[data-land] .task .tile{width:44px;height:44px}
+html[data-land] .slot{width:54px;height:54px}
+html[data-land] .grid th:not(:first-child){width:clamp(30px,4.3vw,44px)}
+html[data-land] .cell svg{width:28px;height:28px}
+/* sheets sit in the middle, clear of the notch, and use the whole height */
+html[data-land] .back{align-items:center;padding:8px calc(12px + var(--sar)) calc(8px + max(var(--sab),var(--kb,0px))) calc(12px + var(--sal))}
+html[data-land] .sheet{max-height:100%;border-radius:22px;overflow:hidden;max-width:600px}
+html[data-land] .sheet-h{padding:6px 8px 4px 16px}
+html[data-land] .sheet-h h2{font-size:19px}
+html[data-land] .sheet-f{padding:8px 16px}
+html[data-land] .sheet-f .btn{min-height:44px}
+html[data-land] .sheet-b:last-child{padding-bottom:14px}
+/* with the keyboard up, the field being typed in matters more than the title */
+html[data-land] body.kb-open .sheet-h{display:none}
+html[data-land] body.kb-open .sheet-b{padding-top:12px}
+html[data-land] body.kb-open .sheet-f{padding:5px 16px}
+html[data-land] .sheet-b:has(.pad){display:grid;grid-template-columns:1fr 250px;gap:0 20px;align-items:center}
+html[data-land] .sheet-b:has(.pad) .pad{grid-column:2;grid-row:1/5;gap:6px;width:100%;margin:0}
+html[data-land] .sheet-b:has(.pad)>:not(.pad){grid-column:1}
+html[data-land] .pad button{height:clamp(44px,14vh,56px)}
+html[data-land] .holdbtn{width:116px;height:116px;margin-top:4px}
+html[data-land] #toast{left:calc(var(--lx) + 12px);right:calc(12px + var(--sar));bottom:calc(12px + max(var(--sab),var(--kb,0px)))}
+/* celebration and stamp turning go side by side */
+html[data-land] .cele{padding:12px calc(24px + var(--sar)) 12px calc(24px + var(--sal))}
+html[data-land] .cele-in{display:grid;grid-template-columns:auto minmax(0,320px);column-gap:36px;align-items:center;text-align:left;max-width:none}
+html[data-land] .cele .badge{width:min(232px,62vh);height:min(232px,62vh);margin:0;grid-row:1/5}
+html[data-land] .cele .badge svg{inset:14.5%;width:71%;height:71%}
+html[data-land] .cele .kick{align-self:end}
+html[data-land] .cele h2{font-size:28px}
+html[data-land] .cele-btns{flex-direction:row;margin-top:14px}
+html[data-land] .cele .btn.gold{min-width:130px;min-height:48px;font-size:17px}
+html[data-land] .placer:not(.at){flex-direction:row;gap:44px;padding:0 calc(24px + var(--sar)) 0 calc(24px + var(--sal))}
+html[data-land] .placer:not(.at) .dial{width:min(230px,62vh);flex:none}
+html[data-land] .placer:not(.at) p{max-width:200px}
+/* first run */
+html[data-land] .welcome{padding:calc(16px + var(--sat)) calc(24px + var(--sar)) calc(16px + var(--sab)) calc(24px + var(--sal))}
+html[data-land] .welcome-in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px;align-items:center;max-width:820px;width:100%;margin:0 auto}
+html[data-land] .w-a,html[data-land] .w-b{display:block}
+html[data-land] .welcome .logo{width:68px;height:68px;border-radius:16px}
+html[data-land] .welcome h1{font-size:30px;margin:14px 0 6px}
+html[data-land] .welcome .w-a p{font-size:16px;margin-bottom:0}
+html[data-land] .welcome .f{margin-bottom:8px}
+html[data-land] .welcome .grow{display:none}
+html[data-land] .welcome .togrow{padding:6px 0 10px}
+html[data-land] .welcome .linkbtn{margin-top:4px!important}
+html[data-land] .welcome .w-b>p{margin:0!important}
+/* the lock drops down beside the star total, so the children get the full width of the panel */
+html[data-land] .top-row:has(.kids) .iconbtn{position:absolute;right:12px;top:calc(var(--sat) + 68px)}
+html[data-land] .kid.on{padding-right:12px}
+/* messages move to the top while a sheet is open, so they never cover its buttons */
+html[data-land] body:has(#sheet) #toast,html[data-land] body:has(#confirm) #toast{top:10px;bottom:auto;left:calc(12px + var(--sal))}
+html[data-land] .top-main .bal{margin-right:52px}
+
 </style>
 </head>
 <body>
@@ -915,7 +998,7 @@ const STAMPS=[
 ];
 
 'use strict';
-const VERSION='1.4';
+const VERSION='1.5';
 const KEY='starchart.v1';
 const COLORS=['#E8930C','#E5533D','#D9488B','#8456E8','#2F7BEA','#0FA3A3','#1E9E62','#5C6B85'];
 const AVATARS=['🦊','🐼','🦁','🐸','🐨','🦄','🐙','🐯','🐶','🐱','🐰','🦖','🚀','⚽','🌈','🦋'];
@@ -1301,7 +1384,7 @@ function headerHTML(){
   const lock=`<button class="iconbtn ${grown?'on':''}" data-act="lockTog" aria-label="${grown?'Lock the grown-up controls':'Open the grown-up controls'}">${grown?I.unlock:I.lock}</button>`;
   if(ui.tab==='setup'){
     const page=grown&&!w?ui.setupPage:'';
-    return`<header class="top"><div class="top-row">${page?`<button class="iconbtn" data-act="setupPage" data-id="" aria-label="Back to Setup">${I.left}</button>`:''}<h1>${page?SETUP_TITLES[page]:'Setup'}</h1>${lock}</div></header>`;
+    return`<header class="top"><div class="top-row">${page?`<button class="iconbtn" data-act="setupPage" data-id="" aria-label="Back to Setup">${I.left}</button>`:''}<h1>${page?SETUP_TITLES[page]:'Setup'}</h1>${lock}</div>${grown&&!w?`<nav class="lnav" aria-label="Setup sections">${[['','Tasks and rewards'],...Object.entries(SETUP_TITLES)].map(([id,l])=>`<button class="${page===id?'on':''}" data-act="setupPage" data-id="${id}" ${page===id?'aria-current="page"':''}>${l}</button>`).join('')}</nav>`:''}</header>`;
   }
   const c=kid(),T=totals(c.id);
   const kids=S.children.map(k=>`<button class="kid ${k.id===c.id?'on':''}" data-act="kid" data-id="${k.id}" aria-label="${esc(k.name)}" ${k.id===c.id?'aria-current="true"':''}>${av(k)}${k.id===c.id||w?`<b>${esc(k.name)}</b>`:''}</button>`).join('');
@@ -1807,7 +1890,7 @@ function setupMain(){
   if(!rw.length)rb=`<div class="card empty">No rewards yet.</div>`;
   h+=fold('rewards','Rewards',rw.length,rb,`<button class="btn sm" data-act="editReward" data-id="">+ Add</button>`);
   /* everything used less often; wide screens list these sections beside the page instead */
-  if(!wide())h+=`<div class="sec">More</div><div class="card" style="padding:6px 14px">
+  if(!wide())h+=`<div class="sec more-sec">More</div><div class="card more-sec" style="padding:6px 14px">
     ${navRow('children','Children',esc(S.children.map(c=>c.name).join(', ')))}
     ${navRow('categories','Categories',S.categories.length+', shared by all children')}
     ${navRow('options','Options',`Bonus ${s.perfectBonus}, sounds ${s.sound?'on':'off'}, week starts ${s.weekStart===1?'Monday':'Sunday'}`)}
@@ -1834,7 +1917,7 @@ function setupOptions(){
     <button class="togrow" data-act="opt" data-id="week"><span class="tx"><b>Week starts on ${s.weekStart===1?'Monday':'Sunday'}</b><small>${tapWord()} to change</small></span></button>
   </div>
   <div class="sec">This device</div><div class="card">
-    <div class="f"><span>Screen layout</span><div class="seg four">${[['auto','Automatic'],['phone','iPhone'],['tablet','iPad'],['desktop','Desktop']].map(([v,l])=>`<button class="${lay===v?'on':''}" data-act="opt" data-id="layout:${v}" aria-pressed="${lay===v}">${l}</button>`).join('')}</div><p class="hint">${lay==='auto'?`Automatic picks the layout from the device and the window size, and is showing the ${{phone:'iPhone',tablet:'iPad',desktop:'desktop'}[layout()]} layout now.`:`Fixed to the ${{phone:'iPhone',tablet:'iPad',desktop:'desktop'}[lay]} layout.`} A narrow window always uses the iPhone layout.</p></div>
+    <div class="f"><span>Screen layout</span><div class="seg four">${[['auto','Automatic'],['phone','iPhone'],['tablet','iPad'],['desktop','Desktop']].map(([v,l])=>`<button class="${lay===v?'on':''}" data-act="opt" data-id="layout:${v}" aria-pressed="${lay===v}">${l}</button>`).join('')}</div><p class="hint">${lay==='auto'?`Automatic picks the layout from the device and the window size, and is showing the ${{phone:'iPhone',tablet:'iPad',desktop:'desktop'}[layout()]} layout now.`:`Fixed to the ${{phone:'iPhone',tablet:'iPad',desktop:'desktop'}[lay]} layout.`} Phones and narrow windows always use the iPhone layout.</p></div>
     <div class="f" style="margin-bottom:0"><span>Appearance</span><div class="seg">${[['auto','Automatic'],['light','Light'],['dark','Dark']].map(([v,l])=>`<button class="${thm===v?'on':''}" data-act="opt" data-id="theme:${v}" aria-pressed="${thm===v}">${l}</button>`).join('')}</div><p class="hint">Automatic follows the device's light or dark setting. These two choices are kept on this device and are not part of backups.</p></div>
   </div>`;
 }
@@ -1860,7 +1943,7 @@ function setupHelp(){
     ${p('Rewards','Star levels and challenges are reached without spending anything. Rewards under "Spend stars" cost stars. When a reward has been handed over, a grown-up chooses "Tick off".')}
     ${p('Grown-up controls','The lock at the top opens them for five minutes: Setup, ticking off rewards, giving or taking off stars, and fixing a past day on the Chart.')}
     ${p('Turning a stamp','Press and hold a task, twist with two fingers, and let go. With a mouse, hold the button down and drag round the stamp. Drag to the cross to cancel.')}
-    ${p('iPhone, iPad and computer','The layout changes to suit the screen. It can be fixed to one layout under Options.')}
+    ${p('iPhone, iPad and computer','The layout changes to suit the screen, upright or sideways. It can be fixed to one layout under Options.')}
     ${p('Home Screen','On an iPhone or iPad, open this page in Safari, tap Share, then "Add to Home Screen". Everything is kept on this device only.')}
   </div><div class="card about"><img src="${ICON_SVG}" alt=""><div class="tx"><b style="white-space:normal">Star Chart v${VERSION}</b><span class="sub" style="display:block">Nothing leaves this device unless you export a file.</span></div></div>`;
 }
@@ -2118,13 +2201,13 @@ function option(k){
 /* ---------- welcome ---------- */
 const wel={name:'',avatar:AVATARS[0],sample:true};
 function welcomeHTML(){
-  return`<div class="welcome"><div class="welcome-in"><img class="logo" src="${ICON_SVG}" alt=""><h1>Star Chart</h1><p>Stamp off daily and weekly tasks, collect stars and work up to rewards.</p>
+  return`<div class="welcome"><div class="welcome-in"><div class="w-a"><img class="logo" src="${ICON_SVG}" alt=""><h1>Star Chart</h1><p>Stamp off daily and weekly tasks, collect stars and work up to rewards.</p></div><div class="w-b">
   <label class="f"><span>Who is it for?</span><input type="text" id="w-name" value="${esc(wel.name)}" placeholder="Child's name" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
   <div class="f"><span>Pick a picture</span><div class="emo">${AVATARS.map(a=>`<button class="${a===wel.avatar?'on':''}" data-act="wAv" data-id="${a}">${a}</button>`).join('')}</div></div>
   <button class="togrow" data-act="wSample"><span class="tx"><b>Start with example tasks and rewards</b><small>Easy to change or delete later. More children can be added in Setup.</small></span><span class="tog ${wel.sample?'on':''}"></span></button>
   <div class="grow"></div><button class="btn gold wide" data-act="wStart" style="min-height:54px;font-size:18px">Start</button>
   <button class="linkbtn" data-act="importPick" style="color:#fff;margin-top:14px">I have a backup file to import</button>
-  <p style="font-size:13px;margin:10px 0 0;text-align:center">Everything stays on this device. v${VERSION}</p></div></div>`;
+  <p style="font-size:13px;margin:10px 0 0;text-align:center">Everything stays on this device. v${VERSION}</p></div></div></div>`;
 }
 function welcomeStart(){
   const name=($('#w-name').value||'').trim();
@@ -2739,7 +2822,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('keyup',e=>{if((e.key===' '||e.key==='Enter')&&e.target.id==='hold')holdEnd()});
 /* keep sheets, and their Save button, above the on-screen keyboard */
 if(window.visualViewport){
-  const kb=()=>{const v=window.visualViewport;document.documentElement.style.setProperty('--kb',Math.max(0,Math.round(window.innerHeight-v.height-v.offsetTop))+'px')};
+  const kb=()=>{const v=window.visualViewport;const k=Math.max(0,Math.round(window.innerHeight-v.height-v.offsetTop));document.documentElement.style.setProperty('--kb',k+'px');document.body.classList.toggle('kb-open',k>100);const f=document.activeElement;if(k>100&&f&&f.tagName==='INPUT'&&f.closest('#sheet'))f.scrollIntoView({block:'center'})};
   window.visualViewport.addEventListener('resize',kb);window.visualViewport.addEventListener('scroll',kb);
 }
 /* coming back after more than a minute away locks the grown-up controls and returns to today */
@@ -2754,7 +2837,9 @@ document.addEventListener('visibilitychange',()=>{
 let lastW=innerWidth;
 function relayout(){
   if(FX.ctx)fxSize();
-  const changed=applyLayout(),crossed=(lastW>=1000)!==(innerWidth>=1000);lastW=innerWidth;
+  const wasLand=document.documentElement.hasAttribute('data-land'),changed=applyLayout(),crossed=(lastW>=1000)!==(innerWidth>=1000);lastW=innerWidth;
+  /* turned mid-stamp: the dial has moved from under the finger, so let that stamp go */
+  if(place&&wasLand!==document.documentElement.hasAttribute('data-land'))placerDone(true);
   if(!changed&&!crossed)return;
   if(place){setTimeout(relayout,400);return}
   const wn=$('#w-name');if(wn)wel.name=wn.value;
